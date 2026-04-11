@@ -1,11 +1,11 @@
 # Site settings
-title: Zack Blog
-SEOTitle: Zack Blog
+title: Cash Blog
+SEOTitle: Cash Blog
 header-img: img/background_1.jpg
-email: 2368897913@qq.com
-description: "这里是 @zack 的个人博客"
-keyword: "zack"
-url: "https://zackhxn.github.io/" # your host, for absolute URL
+email: xining.huang@uci.edu
+description: "这里是 @Cash 的个人博客"
+keyword: "Cash"
+url: "https://cashhuang.github.io/" # your host, for absolute URL
 baseurl: "" # for example, '/blog' if your blog hosted on 'host/blog'
 
 # Publish posts or collection documents with a future date.
@@ -13,11 +13,11 @@ future: true
 
 # SNS settings
 RSS: false
-# weibo_username: zack
-# zhihu_username: zack
-github_username: zackhxn
-# twitter_username: zack
-#facebook_username:  zack
+# weibo_username: cash
+# zhihu_username: cash
+github_username: CashHuangnnn
+# twitter_username: cash
+#facebook_username:  cash
 #linkedin_username:  firstname-lastname-idxxxx
 
 # Build settings
@@ -59,7 +59,7 @@ kramdown:
       start_line: 1
 
 # Disqus settings
-# disqus_username: zack
+# disqus_username: cash
 
 # Netease settings
 netease_comment: false
