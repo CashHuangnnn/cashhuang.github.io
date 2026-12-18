@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "About"
+description: "Xining Huang’s experience leading multilingual banking and collections AI projects, from defining client requirements and model training to systems integration and acceptance testing."
 permalink: /about/
 ---
 
@@ -10,12 +11,16 @@ permalink: /about/
       <span data-i18n="en">About Me</span>
       <span data-i18n="zh">关于我</span>
     </h1>
-    <p class="page-subtitle" data-i18n="en">
-      Xining Huang (Cash) — LLM &amp; Agent Algorithm Engineer focusing on Post-Training, Synthetic Data Flywheels, Hybrid Verifiers, and Enterprise Voice/Contact-Center AI.
-    </p>
-    <p class="page-subtitle" data-i18n="zh">
-      黄熙宁（Cash）— 大模型与 Agent 算法工程师，深耕大模型后训练、闭环合成数据飞轮、混合 Verifier 自动评测及企业级智能联络中心 / 外呼 AI 系统。
-    </p>
+    <div class="profile-intro" data-i18n="en">
+      <p>I’m Xining Huang (Cash), an LLM engineer and financial AI project lead at Recurrent AI. I build multilingual contact center systems for banks and collections teams in Southeast Asia and Latin America. My projects span Indonesian, Spanish and Brazilian Portuguese.</p>
+      <p>When a system misses a key detail, I compare the caller’s original wording, the speech transcript and the bank’s own terminology. Where the meaning changed tells me whether to work on speech recognition, retrieval or training data.</p>
+      <p>I work with clients in English and Chinese to define agent permissions and acceptance criteria. I also write training and evaluation code, investigate failures in real conversations and load-test the service.</p>
+    </div>
+    <div class="profile-intro" data-i18n="zh">
+      <p>我是黄熙宁（Cash），大模型算法工程师，现任循环智能海外金融 AI 项目负责人。我为东南亚和拉美客户开发智能联络中心（AICC）系统，项目覆盖印尼语银行客服、墨西哥西班牙语客服和巴西葡萄牙语催收。</p>
+      <p>做海外小语种项目时，我会把客户在电话里的原话、语音转写和银行知识库里的术语放在一起看。关键信息在哪一步丢失，决定了该改进语音识别、调整检索，还是补充训练数据。</p>
+      <p>我用中英文和客户讨论技术方案，和业务团队一起确定 Agent 的操作权限与验收标准。我也亲自写训练和评测代码，分析真实对话中的错误，验证服务在并发压力下的表现。</p>
+    </div>
   </div>
 </section>
 
@@ -38,17 +43,33 @@ permalink: /about/
           <span class="timeline-date">05/2026 &ndash; Present · Beijing</span>
         </div>
         <div class="timeline-role">
-          <span data-i18n="en">LLM Algorithm Engineer / Overseas Financial AI Project Lead</span>
-          <span data-i18n="zh">大模型算法工程师 / 海外金融 AI 项目负责人</span>
+          <span data-i18n="en">Financial AI Project Lead &amp; LLM Engineer</span>
+          <span data-i18n="zh">海外金融 AI 项目负责人 · 大模型算法工程师</span>
         </div>
-        <ul class="timeline-bullets" data-i18n="en">
-          <li><strong>Multichannel Banking Ticket Classification &amp; Summarization (BCA):</strong> Built Qwen3-8B SFT/LoRA + DPO + factual MCQ + curriculum learning across Voice (real ASR), Text, Email, and WhatsApp (101 categories / 442 combinations); built an 8-step closed-loop data flywheel, T1&ndash;T6 fallback taxonomy (3,297 samples), and 118-pair ASR error attribution; lifted classification to <strong>88.9%</strong> and summarization from 40%+ to <strong>81.9%</strong> (100% JSON validity, 4.52 QPS, 4.38s P95 on A100 @ 16 concurrency).</li>
-          <li><strong>Banking Agent Trajectory Verifier &amp; Data Admission Framework:</strong> Architected a 40-SOP scalable Agent &times; User Simulator &times; MCP evaluation workbench (10 shared MCP services / ~80 tools) with 3-party isolation; built a Rule-Based + binary LLM Judge Hybrid Verifier intercepting 6/7 adversarial failure modes in ms, fixed lazy-trajectory Reward Hacking, achieved <strong>98.3% item-level agreement</strong> on pilot meta-evaluation (120 labels), and designed write-op state-snapshot verification &amp; 2&rarr;16 concurrency scaling.</li>
+        <ul class="timeline-bullets project-work" data-i18n="en">
+          <li><strong>Client delivery at Bank Central Asia</strong> I worked directly with BCA to define ticket categories across calls, chat, email and WhatsApp. We agreed on what belonged in the case summary and what belonged in customer notes, then tested the system together through integration and user acceptance testing.</li>
+          <li><strong>Indonesian model training</strong> When case notes missed a key fact, I ran the model on both human and automatic transcripts of the same call. This isolated speech recognition errors from model errors. I built paired examples for confusing products, people and case outcomes, then fine-tuned the model with LoRA and DPO.</li>
+          <li><strong>Banking agent evaluation</strong> An agent could skip identity verification, hand a disputed transaction to a human and still pass a test that only checked for prohibited actions. I defined a required outcome for each branch, wrote checks for the sequence and results of tool calls, and used an LLM to flag promises beyond the agent’s authority.</li>
         </ul>
-        <ul class="timeline-bullets" data-i18n="zh">
-          <li><strong>印尼中亚银行（BCA）多渠道智能工单填写与总结系统：</strong>面向真实 ASR 语音、文本、邮件与 WhatsApp 统一训练 Qwen3-8B 工单分类（101 类 / 442 组合）与结构化 JSON 摘要；搭建 8 步闭环合成飞轮、3,297 条泛化样本 T1–T6 精细拆解与 118 对 ASR 配对归因，融合 DPO、泛化事实题与课程学习，分类达 <strong>88.9%</strong>、摘要由 40%+ 升至 <strong>81.9%</strong>（单卡 A100 16 并发 JSON 有效率 100%，QPS 4.52，P95 4.38s）。</li>
-          <li><strong>银行客服 Agent 轨迹 Verifier 与合成数据准入框架：</strong>面向 40 个客服 SOP 设计“Agent &times; 模拟用户 &times; MCP 工具”三方隔离与 10 服务（~80 工具）复用架构；构建代码规则 + 严格二值 LLM Judge 混合 Verifier（毫秒级拦下 6/7 对抗负样本），修复偷懒满分（Reward Hacking）漏洞；首批黄金校准集（120 标签）实测逐项一致率 <strong>98.3%</strong>、轨迹级全数准确，并规划写操作状态快照比对与并发扩容。</li>
+        <ul class="timeline-bullets project-work" data-i18n="zh">
+          <li><strong>银行客户交付</strong> 在印尼中亚银行（BCA）项目中，我直接对接银行业务团队，梳理电话、在线聊天、邮件和 WhatsApp 的工单分类规则，明确摘要和客户备注各自要记录的内容，再和银行团队一起推进系统集成测试（SIT）和用户验收测试（UAT）。</li>
+          <li><strong>印尼语模型训练</strong> 遇到工单漏记关键信息，我会把同一通电话的人工稿和语音识别稿分别交给模型，判断信息丢在转写环节，还是模型读错了原文。针对模型容易混淆的产品、操作对象和办理状态，我构造对照样本，用 LoRA 微调和 DPO 偏好训练纠正错误。</li>
+          <li><strong>银行 Agent 评测</strong> 处理信用卡异常交易时，Agent 跳过身份核验直接转人工，也可能通过只检查违规行为的测试。我为每条业务分支定义必须达成的结果，写代码检查身份核验顺序、转接原因及工具返回值，再让大模型判断回复中是否存在越权承诺。</li>
         </ul>
+        <details class="experience-details">
+          <summary>
+            <span data-i18n="en">Model details and evaluation results</span>
+            <span data-i18n="zh">模型方案与评测数据</span>
+          </summary>
+          <ul class="timeline-bullets" data-i18n="en">
+            <li><strong>Multichannel Banking Ticket Classification &amp; Summarization (BCA):</strong> Built Qwen3-8B SFT/LoRA + DPO + factual MCQ + curriculum learning across Voice (real ASR), Text, Email, and WhatsApp (101 categories / 442 combinations); built an 8-step closed-loop data flywheel, T1&ndash;T6 fallback taxonomy (3,297 samples), and 118-pair ASR error attribution; lifted classification to <strong>88.9%</strong> and summarization from 40%+ to <strong>81.9%</strong> (100% JSON validity, 4.52 QPS, 4.38s P95 on A100 @ 16 concurrency).</li>
+            <li><strong>Banking Agent Trajectory Verifier &amp; Data Admission Framework:</strong> Architected a 40-SOP scalable Agent &times; User Simulator &times; MCP evaluation workbench (10 shared MCP services / ~80 tools) with 3-party isolation; built a Rule-Based + binary LLM Judge Hybrid Verifier intercepting 6/7 adversarial failure modes in ms, fixed lazy-trajectory Reward Hacking, achieved <strong>98.3% item-level agreement</strong> on pilot meta-evaluation (120 labels), and designed write-op state-snapshot verification &amp; 2&rarr;16 concurrency scaling.</li>
+          </ul>
+          <ul class="timeline-bullets" data-i18n="zh">
+            <li><strong>印尼中亚银行（BCA）多渠道智能工单填写与总结系统：</strong>面向真实 ASR 语音、文本、邮件与 WhatsApp 统一训练 Qwen3-8B 工单分类（101 类 / 442 组合）与结构化 JSON 摘要；搭建 8 步闭环合成飞轮、3,297 条泛化样本 T1–T6 精细拆解与 118 对 ASR 配对归因，融合 DPO、泛化事实题与课程学习，分类达 <strong>88.9%</strong>、摘要由 40%+ 升至 <strong>81.9%</strong>（单卡 A100 16 并发 JSON 有效率 100%，QPS 4.52，P95 4.38s）。</li>
+            <li><strong>银行客服 Agent 轨迹 Verifier 与合成数据准入框架：</strong>面向 40 个客服 SOP 设计“Agent &times; 模拟用户 &times; MCP 工具”三方隔离与 10 服务（~80 工具）复用架构；构建代码规则 + 严格二值 LLM Judge 混合 Verifier（毫秒级拦下 6/7 对抗负样本），修复偷懒满分（Reward Hacking）漏洞；首批黄金校准集（120 标签）实测逐项一致率 <strong>98.3%</strong>、轨迹级全数准确，并规划写操作状态快照比对与并发扩容。</li>
+          </ul>
+        </details>
       </div>
 
       <div class="timeline-item">
@@ -60,21 +81,37 @@ permalink: /about/
           <span class="timeline-date">03/2025 &ndash; 05/2026 · Beijing</span>
         </div>
         <div class="timeline-role">
-          <span data-i18n="en">LLM Algorithm Engineer &amp; LATAM Model Delivery Lead (Team of 4&ndash;5)</span>
-          <span data-i18n="zh">大模型算法工程师（兼拉美区域模型交付 Leader，带队 4–5 人）</span>
+          <span data-i18n="en">Latin America Delivery Lead &amp; LLM Engineer</span>
+          <span data-i18n="zh">拉美区域模型交付负责人 · 大模型算法工程师</span>
         </div>
-        <ul class="timeline-bullets" data-i18n="en">
-          <li><strong>Million-Scale Outbound Telemarketing MoE LLM:</strong> Curated 50K balanced dialogues from million-scale logs; fine-tuned Qwen3.5-35B-A3B (MoE) with turn-level dynamic loss weighting (+5% pitch score) and DPO compliance alignment (violations 3.2% &rarr; <strong>0.9%</strong>); verified anti-forgetting on IFEval (89.65% &rarr; 89.57%).</li>
-          <li><strong>Agent Prompt Self-Evolution (Test-Time Scaling / MNL):</strong> Reproduced batch-clustered Subject-Guidance with validation-gated rollback, yielding training-free gains on Qwen3-8B across KaggleDBQA (+9.0%), Mind2Web (+4.1%), AIME 2024 (+3.0%), and AppWorld (+1.8%).</li>
-          <li><strong>Long-Context Persuasion Reasoning (with Gaoling School of AI, RUC):</strong> Built BR-Bench (380 long-prompt benchmarks) and directed-graph state reasoning on Qwen3.5-122B-A10B (<strong>0.56</strong> vs. GPT-5.1 0.40 &amp; Claude Opus 4.5 Thinking 0.38).</li>
-          <li><strong>HSBC Query Rewriting &amp; LATAM Delivery:</strong> Two-stage LoRA on Qwen3-0.6B (91.8% general / 98.3% domain accuracy, +3.5% KB recall); led 4&ndash;5 engineers shipping overseas AICC/AI projects for HSBC, Bellinati Perez (Brazil Collections AICC), Cliente, Magno, CF Moto, and ZTE.</li>
+        <ul class="timeline-bullets project-work" data-i18n="en">
+          <li><strong>Building the Latin America team</strong> I built and led a team of four to five engineers delivering Spanish and Portuguese AI agents in Mexico and Brazil. I worked directly with clients from technical presentations and proof of concept through rollout. Our work included a collections contact center for Bellinati Perez in Brazil.</li>
+          <li><strong>Knowledge retrieval at HSBC</strong> To keep response times low, I fine-tuned a small model to rewrite customer questions before retrieval. The first stage preserved the original intent. The second adapted the wording to the bank’s terminology. The system passed HSBC’s proof of concept.</li>
+          <li><strong>Outbound voice and compliance</strong> For a telecom provider, I weighted each turn in a sales call so the model learned more from effective responses to customer concerns. I used DPO to address missed fee disclosures, built a dialogue simulator, calibrated automated scoring against human reviews and checked general instruction following before release.</li>
         </ul>
-        <ul class="timeline-bullets" data-i18n="zh">
-          <li><strong>百万级主动外呼营销大模型：</strong>从百万级外呼日志分层采样 5 万条语料，基于 Qwen3.5-35B-A3B（MoE）提出轮次级动态 Loss 加权（优质话术 +5%，违规 3.2%→2.6%）与 DPO 合规对齐（压降至 <strong>0.9%</strong> 达标上线），配合 GPT-5.1 对练、人工加权校准与 IFEval 防遗忘监测。</li>
-          <li><strong>Agent 提示词自进化（Test-Time Scaling / MNL）：</strong>复现并落地批次主题聚类与验证门控回滚机制，在 Qwen3-8B 上零微调实现 KaggleDBQA +9.0%、Mind2Web +4.1%、AIME 2024 +3.0%、AppWorld +1.8%。</li>
-          <li><strong>长上下文图推理（人大高瓴共创）：</strong>构建 380 条说服类长提示词基准 BR-Bench，提出有向图状态推理在 Qwen3.5-122B-A10B 上取得 <strong>0.56</strong> 综合得分。</li>
-          <li><strong>汇丰银行 Query 改写与拉美交付：</strong>Qwen3-0.6B 两阶段微调（通用 91.8% / 业务 98.3%，召回 +3.5%）；带队 4–5 人交付 HSBC、Bellinati Perez（巴西催收 AICC）、Cliente、Magno、CF Moto、ZTE 等海外项目。</li>
+        <ul class="timeline-bullets project-work" data-i18n="zh">
+          <li><strong>拉美团队与客户交付</strong> 我在百融云创组建并带领一支四至五人的算法交付团队，负责墨西哥和巴西的西语、葡语项目。从售前技术交流、原型验证到上线，我和当地客户直接沟通，带队交付了巴西 Bellinati Perez 催收联络中心等项目。</li>
+          <li><strong>汇丰银行知识检索</strong> 为了让客服系统快速理解客户的口语提问，我选用轻量模型，在检索前改写问题。我先用通用语料训练模型在改写时保留原意，再用行内语料教它识别银行术语。方案通过了汇丰银行的概念验证。</li>
+          <li><strong>外呼模型与合规</strong> 在电信运营商的营销外呼项目中，我按对话轮次调整训练权重，让模型重点学习如何回应客户疑虑，再用 DPO 纠正遗漏费用说明等问题。上线前，我搭建多轮模拟对练，用人工质检结果校准自动评分，并检查通用指令遵循能力。</li>
         </ul>
+        <details class="experience-details">
+          <summary>
+            <span data-i18n="en">Model details and evaluation results</span>
+            <span data-i18n="zh">模型方案与评测数据</span>
+          </summary>
+          <ul class="timeline-bullets" data-i18n="en">
+            <li><strong>Million-Scale Outbound Telemarketing MoE LLM:</strong> Curated 50K balanced dialogues from million-scale logs; fine-tuned Qwen3.5-35B-A3B (MoE) with turn-level dynamic loss weighting (+5% pitch score) and DPO compliance alignment (violations 3.2% &rarr; <strong>0.9%</strong>); verified anti-forgetting on IFEval (89.65% &rarr; 89.57%).</li>
+            <li><strong>Agent Prompt Self-Evolution (Test-Time Scaling / MNL):</strong> Reproduced batch-clustered Subject-Guidance with validation-gated rollback, yielding training-free gains on Qwen3-8B across KaggleDBQA (+9.0%), Mind2Web (+4.1%), AIME 2024 (+3.0%), and AppWorld (+1.8%).</li>
+            <li><strong>Long-Context Persuasion Reasoning (with Gaoling School of AI, RUC):</strong> Built BR-Bench (380 long-prompt benchmarks) and directed-graph state reasoning on Qwen3.5-122B-A10B (<strong>0.56</strong> vs. GPT-5.1 0.40 &amp; Claude Opus 4.5 Thinking 0.38).</li>
+            <li><strong>HSBC Query Rewriting &amp; LATAM Delivery:</strong> Two-stage LoRA on Qwen3-0.6B (91.8% general / 98.3% domain accuracy, +3.5% KB recall); led 4&ndash;5 engineers shipping overseas AICC/AI projects for HSBC, Bellinati Perez (Brazil Collections AICC), Cliente, Magno, CF Moto, and ZTE.</li>
+          </ul>
+          <ul class="timeline-bullets" data-i18n="zh">
+            <li><strong>百万级主动外呼营销大模型：</strong>从百万级外呼日志分层采样 5 万条语料，基于 Qwen3.5-35B-A3B（MoE）提出轮次级动态 Loss 加权（优质话术 +5%，违规 3.2%→2.6%）与 DPO 合规对齐（压降至 <strong>0.9%</strong> 达标上线），配合 GPT-5.1 对练、人工加权校准与 IFEval 防遗忘监测。</li>
+            <li><strong>Agent 提示词自进化（Test-Time Scaling / MNL）：</strong>复现并落地批次主题聚类与验证门控回滚机制，在 Qwen3-8B 上零微调实现 KaggleDBQA +9.0%、Mind2Web +4.1%、AIME 2024 +3.0%、AppWorld +1.8%。</li>
+            <li><strong>长上下文图推理（人大高瓴共创）：</strong>构建 380 条说服类长提示词基准 BR-Bench，提出有向图状态推理在 Qwen3.5-122B-A10B 上取得 <strong>0.56</strong> 综合得分。</li>
+            <li><strong>汇丰银行 Query 改写与拉美交付：</strong>Qwen3-0.6B 两阶段微调（通用 91.8% / 业务 98.3%，召回 +3.5%）；带队 4–5 人交付 HSBC、Bellinati Perez（巴西催收 AICC）、Cliente、Magno、CF Moto、ZTE 等海外项目。</li>
+          </ul>
+        </details>
       </div>
 
       <div class="timeline-item">

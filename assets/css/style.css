@@ -219,7 +219,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 /* Hero Section */
 .hero-section {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -266,12 +266,15 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 .hero-bio {
   margin: 0 0 1.55rem;
-  max-width: 60ch;
   color: var(--text-secondary);
-  font-size: 1.06rem;
+  font-size: 1.02rem;
   line-height: 1.75;
   text-wrap: pretty;
 }
+
+.hero-bio p { margin: 0; }
+.hero-bio p + p { margin-top: 0.8rem; }
+.hero-bio strong { color: var(--text); font-weight: 600; }
 
 .line-icon {
   width: 1.2em;
@@ -567,6 +570,26 @@ button.tag-pill { cursor: pointer; }
 }
 
 /* About / Timeline Page */
+.profile-intro { max-width: 78ch; }
+
+.profile-intro p { margin: 0; color: var(--text-secondary); }
+.profile-intro p + p { margin-top: 0.7rem; }
+
+.experience-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.experience-details summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.experience-details[open] summary { margin-bottom: 0.65rem; }
+
 .timeline {
   display: flex;
   flex-direction: column;
@@ -617,6 +640,10 @@ button.tag-pill { cursor: pointer; }
 }
 
 .timeline-bullets li + li { margin-top: 0.42rem; }
+
+.project-work { list-style: none; padding: 0; }
+.project-work li + li { margin-top: 0.9rem; }
+.project-work strong { display: block; color: var(--text); margin-bottom: 0.15rem; }
 
 .skills-grid {
   display: grid;

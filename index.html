@@ -1,6 +1,6 @@
 ---
 layout: default
-description: "Xining Huang (Cash), an LLM engineer at Recurrent AI. Selected work and writing on model post-training, agent evaluation, and voice AI."
+description: "Xining Huang leads financial AI projects at Recurrent AI. His work spans Indonesian, Spanish and Brazilian Portuguese contact centers, LLM training and agent evaluation."
 ---
 
 <section class="hero-section">
@@ -11,22 +11,27 @@ description: "Xining Huang (Cash), an LLM engineer at Recurrent AI. Selected wor
         <span data-i18n="zh">黄熙宁 <span class="hero-alias">Xining Huang · Cash</span></span>
       </h1>
       <p class="hero-role">
-        <span class="hero-employer" data-i18n="en">LLM Engineer at Recurrent AI</span>
-        <span class="hero-employer" data-i18n="zh">循环智能 · 大模型算法工程师</span>
+        <span class="hero-employer" data-i18n="en">Financial AI Project Lead at Recurrent AI</span>
+        <span class="hero-employer" data-i18n="zh">循环智能 · 海外金融 AI 项目负责人</span>
         <span data-i18n="en">M.S. in Computer Science, UC Irvine</span>
-        <span data-i18n="zh">加州大学尔湾分校计算机硕士</span>
+        <span data-i18n="zh">加州大学尔湾分校计算机科学硕士</span>
       </p>
-      <p class="hero-bio" data-i18n="en">
-        I work on LLM post-training and agent evaluation for banks. I train models to turn support calls
-        into case notes and build tools to check whether agents followed through on their promises.
-      </p>
-      <p class="hero-bio" data-i18n="zh">
-        我做大模型后训练和 Agent 评测。我训练模型把银行客服通话整理成工单，也写工具核对 Agent 的回复和实际操作是否一致。
-      </p>
+      <div class="hero-bio" data-i18n="en">
+        <p>I specialize in <strong>AI contact centers (AICC)</strong> for banking and collections.
+          At Recurrent AI, I lead the Indonesian-language customer service project for Bank Central Asia (BCA).
+          Previously, I built and led Bairong’s Latin America team, delivering Spanish-language support in Mexico
+          and Portuguese-language collections in Brazil.</p>
+        <p>I work with clients to decide where an AI agent can exercise judgment and where code must enforce a rule.
+          I fine-tune the models, build the evaluation systems and lead the team through integration and client acceptance testing.</p>
+      </div>
+      <div class="hero-bio" data-i18n="zh">
+        <p>我专注于金融行业的<strong>多语种智能联络中心（AICC）</strong>，目前负责中亚银行（BCA）的印尼语客服项目。此前在百融云创，我组建并带领拉美算法团队，交付了墨西哥的西班牙语客服和巴西的葡萄牙语催收项目。</p>
+        <p>我和客户一起梳理业务流程，明确哪些判断可以交给模型，哪些规则必须用代码校验。作为算法工程师，我亲自做大模型后训练、搭建 Agent 评测系统，也带队完成系统联调和客户验收。</p>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/blog/' | relative_url }}">
-          <span data-i18n="en">Articles</span>
-          <span data-i18n="zh">技术博客</span>
+        <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">
+          <span data-i18n="en">About me</span>
+          <span data-i18n="zh">个人履历</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
         <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">
@@ -54,44 +59,23 @@ description: "Xining Huang (Cash), an LLM engineer at Recurrent AI. Selected wor
     <div class="section-header">
       <h2 class="section-title">
         <span data-i18n="en">Selected projects</span>
-        <span data-i18n="zh">项目精选</span>
+        <span data-i18n="zh">代表项目</span>
       </h2>
-      <a class="section-more" href="{{ '/about/' | relative_url }}">
-        <span data-i18n="en">Experience &rarr;</span>
-        <span data-i18n="zh">个人履历 &rarr;</span>
-      </a>
     </div>
     <div class="projects-grid">
       <article>
         <h3 class="project-title">
           <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 11v-5a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v14l5-4h3m-4-8h9m-9 4h4m3 5 2.5 2.5L22 14"/>
-          </svg>
-          <span data-i18n="en">Evaluating banking agents</span>
-          <span data-i18n="zh">银行客服 Agent 评测</span>
-        </h3>
-        <p class="project-desc" data-i18n="en">
-          An agent said “I’ve transferred you” even though the handoff failed. I wrote code to check tool calls
-          and their results, then used an LLM to flag promises the agent couldn’t back up.
-        </p>
-        <p class="project-desc" data-i18n="zh">
-          Agent 说「已为您转接人工」，转接工具却返回了错误。我用代码核对调用顺序和结果，再让模型检查回复中有没有不实承诺。
-        </p>
-      </article>
-      <article>
-        <h3 class="project-title">
-          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 13h8M8 17h5"/>
           </svg>
-          <span data-i18n="en">Classifying and summarizing tickets</span>
-          <span data-i18n="zh">银行工单分类与摘要</span>
+          <span data-i18n="en">Multichannel support for BCA</span>
+          <span data-i18n="zh">印尼中亚银行 · 印尼语多渠道客服</span>
         </h3>
         <p class="project-desc" data-i18n="en">
-          A customer got instructions for resetting a password. The summary said “password reset.”
-          I paired faulty summaries with corrections to teach the model to distinguish advice from completed actions.
+          An agent can close a call after explaining a password reset, even if the customer hasn’t reset it yet. I trained the model to distinguish those two outcomes in case notes across calls, chat, WhatsApp and email.
         </p>
         <p class="project-desc" data-i18n="zh">
-          客服只讲了怎么重置密码，工单却写成了「密码已重置」。我把这类错误和修正后的摘要配成训练样本，让模型分清操作建议和实际处理结果。
+          客户接受了自助重置密码的指引，坐席就可以结束服务，但工单不能写成「密码已重置」。我把服务是否结束、业务是否办妥分开标注，训练模型为电话、在线聊天、邮件和 WhatsApp 生成工单。
         </p>
       </article>
       <article>
@@ -99,15 +83,29 @@ description: "Xining Huang (Cash), an LLM engineer at Recurrent AI. Selected wor
           <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/>
           </svg>
-          <span data-i18n="en">Training voice agents</span>
-          <span data-i18n="zh">外呼模型的逐轮训练</span>
+          <span data-i18n="en">Contact centers in Mexico and Brazil</span>
+          <span data-i18n="zh">拉美交付 · 西语客服与葡语催收</span>
         </h3>
         <p class="project-desc" data-i18n="en">
-          I kept full calls for context and gave thoughtful answers to customer concerns more training weight
-          than routine replies like “OK.” I then used DPO to address missed fee disclosures.
+          I worked with clients in Mexico and Brazil to test whether agents followed the right steps and covered mandatory points across multiple turns. My team delivered a Portuguese-language contact center for Brazilian collections firm Bellinati Perez.
         </p>
         <p class="project-desc" data-i18n="zh">
-          我保留完整通话，训练时给解答客户疑虑的回复更高权重，给「好的」这类简单应答更低权重。对于遗漏费用说明等问题，我用 DPO 做合规训练。
+          我和墨西哥、巴西的客户一起选取典型业务场景，用多轮对话验证 Agent 能否按流程处理、是否遗漏必答项，再带队推进上线。交付项目包括巴西 Bellinati Perez 的葡语催收联络中心。
+        </p>
+      </article>
+      <article>
+        <h3 class="project-title">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11v-5a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v14l5-4h3m-4-8h9m-9 4h4m3 5 2.5 2.5L22 14"/>
+          </svg>
+          <span data-i18n="en">Knowledge retrieval for HSBC</span>
+          <span data-i18n="zh">汇丰银行 · 智能客服知识检索</span>
+        </h3>
+        <p class="project-desc" data-i18n="en">
+          Customers rarely use the terms a bank indexes in its knowledge base. I fine-tuned a small model in two stages, first to preserve the customer’s intent and then to use HSBC’s terminology. The prototype passed HSBC’s evaluation.
+        </p>
+        <p class="project-desc" data-i18n="zh">
+          客户的日常说法和银行知识库里的术语往往对不上。我用 LoRA 分两阶段微调小模型，先让它在改写问题时保留原意，再引入行内术语，帮助客服检索到对应条款。方案通过了汇丰的概念验证。
         </p>
       </article>
       <article>
@@ -116,15 +114,14 @@ description: "Xining Huang (Cash), an LLM engineer at Recurrent AI. Selected wor
             <circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/>
             <path d="M6 7.5v9m12-9C18 16 6 9 6 16.5"/>
           </svg>
-          <span data-i18n="en">Guiding agents at inference time</span>
-          <span data-i18n="zh">推理时的错题本与流程图</span>
+          <span data-i18n="en">Verifying credit card dispute workflows</span>
+          <span data-i18n="zh">信用卡异常交易 · Agent 合规评测</span>
         </h3>
         <p class="project-desc" data-i18n="en">
-          I turned recurring mistakes into notes that agents can retrieve for similar tasks.
-          For longer workflows, I used a directed graph to track which actions each step allows.
+          I built a simulated banking environment with MCP to test how agents handle disputed transactions. Code verifies the order of identity checks and the result of each handoff. A language model reviews the dialogue for unauthorized promises.
         </p>
         <p class="project-desc" data-i18n="zh">
-          我把常见错误整理成「错题本」，让 Agent 遇到类似任务时检索对应的提示。遇到分支复杂的流程，我用有向图标出每一步可以执行哪些操作。
+          我把银行处理信用卡异常交易的流程拆成多轮对话，在 MCP 模拟环境里复现跳过核验、转接失败等情况。代码检查调用顺序与返回结果，大模型判断客服是否越权承诺。
         </p>
       </article>
     </div>
