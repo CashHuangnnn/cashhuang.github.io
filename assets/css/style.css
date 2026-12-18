@@ -251,6 +251,12 @@ html[data-theme="dark"] .icon-moon { display: none; }
   letter-spacing: -0.02em;
 }
 
+.hero-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
 .hero-role {
   margin: 0 0 1.1rem;
   display: flex;
