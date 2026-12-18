@@ -1,48 +1,235 @@
 ---
-layout: page
+layout: default
 title: "About"
-description: "「他单纯只想把日子过得不浪费」"
-header-img: "img/background2.jpg"
-header-mask: 0.3
-multilingual: true
+permalink: /about/
 ---
 
-{% include multilingual-sel.html %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">
+      <span data-i18n="en">About Me</span>
+      <span data-i18n="zh">关于我</span>
+    </h1>
+    <p class="page-subtitle" data-i18n="en">
+      Xining Huang (Cash) — LLM &amp; Agent Algorithm Engineer focusing on Post-Training, Synthetic Data Flywheels, Hybrid Verifiers, and Enterprise Voice/Contact-Center AI.
+    </p>
+    <p class="page-subtitle" data-i18n="zh">
+      黄熙宁（Cash）— 大模型与 Agent 算法工程师，深耕大模型后训练、闭环合成数据飞轮、混合 Verifier 自动评测及企业级智能联络中心 / 外呼 AI 系统。
+    </p>
+  </div>
+</section>
 
-<!-- Chinese Version -->
-<div class="zh post-container">
-    {% capture about_zh %}{% include about/zh.md %}{% endcapture %}
-    {{ about_zh | markdownify }}
-</div>
-
-<!-- English Version -->
-<div class="en post-container">
-    {% capture about_en %}{% include about/en.md %}{% endcapture %}
-    {{ about_en | markdownify }}
-</div>
-
-
-{% if site.disqus_username %}
-<!-- disqus 评论框 start -->
-<!-- <div class="comment">
-    <div id="disqus_thread" class="disqus-thread">
-
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span data-i18n="en">Experience</span>
+        <span data-i18n="zh">工作与实习经历</span>
+      </h2>
     </div>
-</div> -->
-<!-- disqus 评论框 end -->
 
-<!-- disqus 公共JS代码 start (一个网页只需插入一次) -->
-<!-- <script type="text/javascript">
-    /* * * CONFIGURATION VARIABLES * * */
-    var disqus_shortname = "{{site.disqus_username}}";
-    var disqus_identifier = "{{site.disqus_username}}/{{page.url}}";
-    var disqus_url = "{{site.url}}{{page.url}}";
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">Recurrent AI</span>
+            <span data-i18n="zh">循环智能（Recurrent AI）</span>
+          </h3>
+          <span class="timeline-date">05/2026 &ndash; Present · Beijing</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">LLM Algorithm Engineer / Overseas Financial AI Project Lead</span>
+          <span data-i18n="zh">大模型算法工程师 / 海外金融 AI 项目负责人</span>
+        </div>
+        <ul class="timeline-bullets" data-i18n="en">
+          <li><strong>Multichannel Banking Ticket Classification &amp; Summarization (BCA):</strong> Built Qwen3-8B SFT/LoRA + DPO + factual MCQ + curriculum learning across Voice (real ASR), Text, Email, and WhatsApp (101 categories / 442 combinations); built an 8-step closed-loop data flywheel, T1&ndash;T6 fallback taxonomy (3,297 samples), and 118-pair ASR error attribution; lifted classification to <strong>88.9%</strong> and summarization from 40%+ to <strong>81.9%</strong> (100% JSON validity, 4.52 QPS, 4.38s P95 on A100 @ 16 concurrency).</li>
+          <li><strong>Banking Agent Trajectory Verifier &amp; Data Admission Framework:</strong> Architected a 40-SOP scalable Agent &times; User Simulator &times; MCP evaluation workbench (10 shared MCP services / ~80 tools) with 3-party isolation; built a Rule-Based + binary LLM Judge Hybrid Verifier intercepting 6/7 adversarial failure modes in ms, fixed lazy-trajectory Reward Hacking, achieved <strong>98.3% item-level agreement</strong> on pilot meta-evaluation (120 labels), and designed write-op state-snapshot verification &amp; 2&rarr;16 concurrency scaling.</li>
+        </ul>
+        <ul class="timeline-bullets" data-i18n="zh">
+          <li><strong>印尼中亚银行（BCA）多渠道智能工单填写与总结系统：</strong>面向真实 ASR 语音、文本、邮件与 WhatsApp 统一训练 Qwen3-8B 工单分类（101 类 / 442 组合）与结构化 JSON 摘要；搭建 8 步闭环合成飞轮、3,297 条泛化样本 T1–T6 精细拆解与 118 对 ASR 配对归因，融合 DPO、泛化事实题与课程学习，分类达 <strong>88.9%</strong>、摘要由 40%+ 升至 <strong>81.9%</strong>（单卡 A100 16 并发 JSON 有效率 100%，QPS 4.52，P95 4.38s）。</li>
+          <li><strong>银行客服 Agent 轨迹 Verifier 与合成数据准入框架：</strong>面向 40 个客服 SOP 设计“Agent &times; 模拟用户 &times; MCP 工具”三方隔离与 10 服务（~80 工具）复用架构；构建代码规则 + 严格二值 LLM Judge 混合 Verifier（毫秒级拦下 6/7 对抗负样本），修复偷懒满分（Reward Hacking）漏洞；首批黄金校准集（120 标签）实测逐项一致率 <strong>98.3%</strong>、轨迹级全数准确，并规划写操作状态快照比对与并发扩容。</li>
+        </ul>
+      </div>
 
-    (function () {
-        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-    })();
-</script> -->
-<!-- disqus 公共JS代码 end -->
-{% endif %}
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">Bairong Inc.</span>
+            <span data-i18n="zh">百融云创</span>
+          </h3>
+          <span class="timeline-date">03/2025 &ndash; 05/2026 · Beijing</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">LLM Algorithm Engineer &amp; LATAM Model Delivery Lead (Team of 4&ndash;5)</span>
+          <span data-i18n="zh">大模型算法工程师（兼拉美区域模型交付 Leader，带队 4–5 人）</span>
+        </div>
+        <ul class="timeline-bullets" data-i18n="en">
+          <li><strong>Million-Scale Outbound Telemarketing MoE LLM:</strong> Curated 50K balanced dialogues from million-scale logs; fine-tuned Qwen3.5-35B-A3B (MoE) with turn-level dynamic loss weighting (+5% pitch score) and DPO compliance alignment (violations 3.2% &rarr; <strong>0.9%</strong>); verified anti-forgetting on IFEval (89.65% &rarr; 89.57%).</li>
+          <li><strong>Agent Prompt Self-Evolution (Test-Time Scaling / MNL):</strong> Reproduced batch-clustered Subject-Guidance with validation-gated rollback, yielding training-free gains on Qwen3-8B across KaggleDBQA (+9.0%), Mind2Web (+4.1%), AIME 2024 (+3.0%), and AppWorld (+1.8%).</li>
+          <li><strong>Long-Context Persuasion Reasoning (with Gaoling School of AI, RUC):</strong> Built BR-Bench (380 long-prompt benchmarks) and directed-graph state reasoning on Qwen3.5-122B-A10B (<strong>0.56</strong> vs. GPT-5.1 0.40 &amp; Claude Opus 4.5 Thinking 0.38).</li>
+          <li><strong>HSBC Query Rewriting &amp; LATAM Delivery:</strong> Two-stage LoRA on Qwen3-0.6B (91.8% general / 98.3% domain accuracy, +3.5% KB recall); led 4&ndash;5 engineers shipping overseas AICC/AI projects for HSBC, Bellinati Perez (Brazil Collections AICC), Cliente, Magno, CF Moto, and ZTE.</li>
+        </ul>
+        <ul class="timeline-bullets" data-i18n="zh">
+          <li><strong>百万级主动外呼营销大模型：</strong>从百万级外呼日志分层采样 5 万条语料，基于 Qwen3.5-35B-A3B（MoE）提出轮次级动态 Loss 加权（优质话术 +5%，违规 3.2%→2.6%）与 DPO 合规对齐（压降至 <strong>0.9%</strong> 达标上线），配合 GPT-5.1 对练、人工加权校准与 IFEval 防遗忘监测。</li>
+          <li><strong>Agent 提示词自进化（Test-Time Scaling / MNL）：</strong>复现并落地批次主题聚类与验证门控回滚机制，在 Qwen3-8B 上零微调实现 KaggleDBQA +9.0%、Mind2Web +4.1%、AIME 2024 +3.0%、AppWorld +1.8%。</li>
+          <li><strong>长上下文图推理（人大高瓴共创）：</strong>构建 380 条说服类长提示词基准 BR-Bench，提出有向图状态推理在 Qwen3.5-122B-A10B 上取得 <strong>0.56</strong> 综合得分。</li>
+          <li><strong>汇丰银行 Query 改写与拉美交付：</strong>Qwen3-0.6B 两阶段微调（通用 91.8% / 业务 98.3%，召回 +3.5%）；带队 4–5 人交付 HSBC、Bellinati Perez（巴西催收 AICC）、Cliente、Magno、CF Moto、ZTE 等海外项目。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">Bosch China</span>
+            <span data-i18n="zh">Bosch 中国（博世）</span>
+          </h3>
+          <span class="timeline-date">06/2024 &ndash; 10/2024 · Shanghai</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">Algorithm Engineer Intern, XC Autonomous Driving Division</span>
+          <span data-i18n="zh">XC 智驾事业部 算法工程师（实习）</span>
+        </div>
+        <ul class="timeline-bullets" data-i18n="en">
+          <li>Built in-cabin automotive manual RAG with hybrid chunking, FAQ/routing gating (~70% routine request fast-path), query rewriting (+3.5%), 3-way retrieval + BGE-Reranker, and vLLM-served Qwen-7B LoRA + high-risk RLHF (<strong>86.7% accuracy</strong> on 1,800 cases, +3.9% over vanilla GPT-4+RAG).</li>
+          <li>Developed VAD end-to-end ground-truth data pipelines processing 30K+ rosbags into 1.8M+ training sample pairs.</li>
+        </ul>
+        <ul class="timeline-bullets" data-i18n="zh">
+          <li>开发智能座舱用户手册 RAG 问答系统，采用章节+多轮混合切分、前置准入/标准问直答（拦截/直答约 70% 常规请求）、三路召回与精排，并结合 LLaMA-Factory LoRA + 高风险 RLHF 与 vLLM 部署，1,800 条评测集准确率达 <strong>86.7%</strong>（超原生 GPT-4 +3.9%）。</li>
+          <li>参与 VAD 端到端真值数据生产，处理 3 万+ rosbag 生成 180 万+ 组训练数据。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">360 Group</span>
+            <span data-i18n="zh">360 集团</span>
+          </h3>
+          <span class="timeline-date">12/2024 &ndash; 03/2025 · Shanghai</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">LLM Algorithm Engineer Intern, Commercialization Search/Ads/Rec</span>
+          <span data-i18n="zh">商业化部搜广推团队 大模型算法工程师（实习）</span>
+        </div>
+        <ul class="timeline-bullets" data-i18n="en">
+          <li>Reproduced Meta Generative Recommendation (GR/HSTU) retrieval and ByteDance HLLM on proprietary commercial datasets and developed GR ranking components; integrated BERT4Rec user-sequence embeddings into ESMM (+0.3% / +0.003 GAUC).</li>
+        </ul>
+        <ul class="timeline-bullets" data-i18n="zh">
+          <li>复现 Meta 生成式推荐（GR / HSTU）召回与字节 HLLM 架构并在商业化私有数据集验证达原论文水准，参与 GR 精排开发；将 BERT4Rec 用户序列表征接入 ESMM，带动 GAUC 提升约 0.3%（+0.003）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span data-i18n="en">Education</span>
+        <span data-i18n="zh">教育背景</span>
+      </h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">University of California, Irvine (UC Irvine)</span>
+            <span data-i18n="zh">加州大学尔湾分校（UC Irvine）</span>
+          </h3>
+          <span class="timeline-date">09/2023 &ndash; 06/2025 · Irvine, CA, USA</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">M.S. in Computer Science · GPA: 3.8 / 4.0</span>
+          <span data-i18n="zh">硕士，计算机科学与技术 · GPA: 3.8 / 4.0</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">University of Toronto</span>
+            <span data-i18n="zh">多伦多大学（University of Toronto）</span>
+          </h3>
+          <span class="timeline-date">05/2021 &ndash; 08/2021 · Toronto, Canada</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">Exchange Program in Machine Learning · GPA: 90 / 100</span>
+          <span data-i18n="zh">交换项目，机器学习 · GPA: 90 / 100</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3 class="timeline-org">
+            <span data-i18n="en">Jiangsu University</span>
+            <span data-i18n="zh">江苏大学</span>
+          </h3>
+          <span class="timeline-date">09/2019 &ndash; 06/2023 · Zhenjiang, China</span>
+        </div>
+        <div class="timeline-role">
+          <span data-i18n="en">B.S. in Computer Science (Jinshan Honors Program) · GPA: 4.0 / 4.0 (Top 2%)</span>
+          <span data-i18n="zh">学士，计算机科学与技术（金山英才班）· GPA: 4.0 / 4.0（前 2%）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span data-i18n="en">Technical Stack</span>
+        <span data-i18n="zh">核心技术栈</span>
+      </h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h3>Post-Training &amp; Alignment</h3>
+        <div class="tag-row">
+          <span class="tag-pill">Full SFT</span>
+          <span class="tag-pill">MoE LoRA</span>
+          <span class="tag-pill">DPO</span>
+          <span class="tag-pill">PPO</span>
+          <span class="tag-pill">GRPO</span>
+          <span class="tag-pill">OPD</span>
+          <span class="tag-pill">RLHF</span>
+          <span class="tag-pill">Dynamic Loss</span>
+          <span class="tag-pill">Curriculum Learning</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Agents, Eval &amp; Data</h3>
+        <div class="tag-row">
+          <span class="tag-pill">Hybrid Verifier</span>
+          <span class="tag-pill">Binary Rubrics</span>
+          <span class="tag-pill">Reward Hacking</span>
+          <span class="tag-pill">Judge Meta-Eval</span>
+          <span class="tag-pill">MCP</span>
+          <span class="tag-pill">Test-Time Scaling</span>
+          <span class="tag-pill">Directed-Graph</span>
+          <span class="tag-pill">Enterprise RAG</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Systems &amp; Languages</h3>
+        <div class="tag-row">
+          <span class="tag-pill">PyTorch</span>
+          <span class="tag-pill">DeepSpeed ZeRO-3</span>
+          <span class="tag-pill">Megatron-LM</span>
+          <span class="tag-pill">LLaMA-Factory</span>
+          <span class="tag-pill">vLLM</span>
+          <span class="tag-pill">Faiss</span>
+          <span class="tag-pill">Python / C++</span>
+          <span class="tag-pill">Docker / Linux</span>
+          <span class="tag-pill">IELTS 7.5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark">XH</span>
+      <span class="brand-name">Xining Huang</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <a class="nav-link{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}" href="{{ '/' | relative_url }}">
+        <span data-i18n="en">Home</span>
+        <span data-i18n="zh">首页</span>
+      </a>
+      <a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">
+        <span data-i18n="en">Blog</span>
+        <span data-i18n="zh">博客</span>
+      </a>
+      <a class="nav-link" href="{{ '/#projects' | relative_url }}">
+        <span data-i18n="en">Projects</span>
+        <span data-i18n="zh">项目</span>
+      </a>
+      <a class="nav-link{% if page.url contains '/about' %} active{% endif %}" href="{{ '/about/' | relative_url }}">
+        <span data-i18n="en">About</span>
+        <span data-i18n="zh">关于</span>
+      </a>
+    </nav>
+
+    <div class="header-controls">
+      <button class="control-pill lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" title="Switch language (EN / 中文)">
+        <span class="lang-opt" data-lang-choice="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang-choice="zh">中文</span>
+      </button>
+      <button class="control-icon theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <button class="control-icon menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,46 +1,266 @@
 ---
-layout: page
-description: "「离开世界之前 一切都是过程」"
+layout: default
+title: ""
 ---
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
-            {% else %}
-                {{ post.content | strip_html | truncate:200 }}
-            {% endif %}
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span data-i18n="en">LLM Post-Training · Agent Verifiers · Voice &amp; Contact-Center AI</span>
+          <span data-i18n="zh">大模型后训练 · Agent 评测与 Verifier · 智能联络中心</span>
         </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+        <h1 class="hero-title">
+          <span data-i18n="en">Xining Huang <span class="hero-alias">(Cash)</span></span>
+          <span data-i18n="zh">黄熙宁 <span class="hero-alias">Xining Huang · Cash</span></span>
+        </h1>
+
+        <p class="hero-role">
+          <span data-i18n="en">LLM &amp; Agent Algorithm Engineer · M.S. CS @ UC Irvine</span>
+          <span data-i18n="zh">大模型 / Agent 算法工程师 · 加州大学尔湾分校（UCI）CS 硕士</span>
+        </p>
+
+        <p class="hero-bio" data-i18n="en">
+          I build production LLM post-training pipelines (SFT, MoE LoRA, DPO, dynamic loss, curriculum learning),
+          closed-loop synthetic data flywheels, and hybrid trajectory verifiers for multi-turn tool-calling agents.
+          Previously led LATAM overseas AI delivery across banking, collections AICC, and enterprise contact centers.
+        </p>
+        <p class="hero-bio" data-i18n="zh">
+          专注于大模型后训练（全参/LoRA SFT、MoE、DPO、动态 Loss、课程学习）、闭环合成数据飞轮与多轮工具调用型 Agent 的混合 Verifier 评测体系。
+          兼具东南亚与拉美海外金融/智能外呼（AICC）项目一线落地经验，致力于将算法方法转化为可复现、低延迟的生产系统增益。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ '/blog/' | relative_url }}">
+            <span data-i18n="en">Read Technical Blog</span>
+            <span data-i18n="zh">阅读技术博客</span>
+          </a>
+          <a class="btn" href="{{ '/about/' | relative_url }}">
+            <span data-i18n="en">About &amp; Experience</span>
+            <span data-i18n="zh">个人履历与关于</span>
+          </a>
+          <a class="btn" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a class="btn" href="mailto:{{ site.author.email }}">
+            Email
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <img class="hero-avatar" src="{{ site.author.avatar }}" alt="Xining Huang">
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-val">88.9% / 81.9%</div>
+        <div class="metric-label">
+          <span data-i18n="en">Multichannel Ticket SFT+DPO Acc.</span>
+          <span data-i18n="zh">多渠道银行工单分类 / 摘要准确率</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">98.3%</div>
+        <div class="metric-label">
+          <span data-i18n="en">Hybrid Verifier Judge Agreement</span>
+          <span data-i18n="zh">Agent 混合 Verifier 逐项校准一致率</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">3.2% &rarr; 0.9%</div>
+        <div class="metric-label">
+          <span data-i18n="en">Outbound MoE+DPO Violation Rate</span>
+          <span data-i18n="zh">百万级外呼 MoE+DPO 违规率压降</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0.56</div>
+        <div class="metric-label">
+          <span data-i18n="en">Directed-Graph Reasoning (BR-Bench)</span>
+          <span data-i18n="zh">长上下文有向图推理 BR-Bench 得分</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span data-i18n="en">Selected Projects</span>
+        <span data-i18n="zh">核心项目精选</span>
+      </h2>
+      <a class="section-more" href="{{ '/about/' | relative_url }}">
+        <span data-i18n="en">Full Experience &rarr;</span>
+        <span data-i18n="zh">查看完整履历 &rarr;</span>
+      </a>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-kicker">Agent Eval &amp; RLVR</span>
+          <span class="project-metric-pill">98.3% Agreement · 6/7 ms Catch</span>
+        </div>
+        <h3 class="project-title">
+          <span data-i18n="en">Hybrid Trajectory Verifier &amp; Synthetic Data Admission</span>
+          <span data-i18n="zh">银行客服 Agent 轨迹混合 Verifier 与合成数据准入框架</span>
+        </h3>
+        <p class="project-desc" data-i18n="en">
+          Designed a τ-bench-style Agent &times; LLM User Simulator &times; MCP Tool Environment targeting 40 banking SOPs
+          with strict 3-party isolation. Combined deterministic code rules and a reference-guided binary LLM Judge to
+          catch 6/7 adversarial failure modes in milliseconds, fix lazy-trajectory Reward Hacking, and model conjunctive
+          false-rejection 1&minus;(1&minus;&epsilon;)^N with majority voting &amp; SHA-256 provenance.
+        </p>
+        <p class="project-desc" data-i18n="zh">
+          面向 40 个银行客服 SOP 设计场景解耦的“Agent &times; 模拟用户 &times; MCP 工具环境”三方隔离架构与 10 服务工具复用拓扑；
+          构建确定性代码规则 + 参照式严格二值 LLM Judge 的混合 Verifier，毫秒级拦截 6/7 类对抗负样本并治理偷懒满分（Reward Hacking），
+          黄金校准集实测逐项一致率 98.3%、轨迹级全数准确。
+        </p>
+        <div class="tag-row">
+          <span class="tag-pill">MCP</span>
+          <span class="tag-pill">Hybrid Verifier</span>
+          <span class="tag-pill">Binary Rubric</span>
+          <span class="tag-pill">Reward Hacking</span>
+          <span class="tag-pill">Meta-Eval</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-kicker">Post-Training &amp; Data Flywheel</span>
+          <span class="project-metric-pill">100% JSON · 4.52 QPS</span>
+        </div>
+        <h3 class="project-title">
+          <span data-i18n="en">Multichannel Banking Ticket Classification &amp; Summarization</span>
+          <span data-i18n="zh">东南亚银行多渠道智能工单填写与摘要总结系统</span>
+        </h3>
+        <p class="project-desc" data-i18n="en">
+          Unified 101-category / 442-product classification and structured JSON summarization across Voice (real ASR),
+          Text, Email, and WhatsApp on Qwen3-8B. Built an 8-step closed-loop synthesis flywheel with T1&ndash;T6 fallback
+          taxonomy (3,297 samples), 118-pair ASR error attribution, DPO preference alignment, factual MCQ joint training,
+          and clean-to-noisy curriculum learning.
+        </p>
+        <p class="project-desc" data-i18n="zh">
+          基于 Qwen3-8B 统一支撑 Voice（真实 ASR）/Text/Email/WhatsApp 多渠道工单分类（101 类 / 442 组合）与结构化 JSON 摘要；
+          构建 8 步闭环合成飞轮、3,297 条泛化样本 T1–T6 精细拆解与 118 对 ASR 配对归因，融合 DPO 对齐、泛化事实题与课程学习，
+          分类达 88.9%、摘要由 40%+ 升至 81.9%（单卡 A100 16 并发 JSON 有效率 100%）。
+        </p>
+        <div class="tag-row">
+          <span class="tag-pill">Qwen3-8B</span>
+          <span class="tag-pill">SFT / LoRA</span>
+          <span class="tag-pill">DPO</span>
+          <span class="tag-pill">Curriculum Learning</span>
+          <span class="tag-pill">vLLM</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-kicker">Voice / Outbound AI</span>
+          <span class="project-metric-pill">+5% Pitch · 0.9% Violation</span>
+        </div>
+        <h3 class="project-title">
+          <span data-i18n="en">Million-Scale Outbound Telemarketing MoE LLM</span>
+          <span data-i18n="zh">企业级智能外呼平台百万级主动外呼大模型训练</span>
+        </h3>
+        <p class="project-desc" data-i18n="en">
+          Curated 50K balanced multi-turn call dialogues from million-scale monthly logs via regex/embedding dedup and
+          semantic clustering. Fine-tuned Qwen3.5-35B-A3B (MoE) with turn-level dynamic loss weighting (+5% pitch score)
+          and DPO compliance alignment (violations 3.2% &rarr; 0.9%), backed by simulated sparring, human-weighted QA
+          feedback loops, and IFEval anti-forgetting verification.
+        </p>
+        <p class="project-desc" data-i18n="zh">
+          面向月均百万级智能外呼营销平台构建 5 万条分层均衡语料，基于 Qwen3.5-35B-A3B（MoE）提出轮次级动态 Loss 加权（优质话术 +5%，
+          违规 3.2%→2.6%）与 DPO 合规对齐（压降至 0.9% 达标上线）；搭建 GPT-5.1 自动对练 + 人工加权校准反馈闭环及 IFEval 防遗忘监测。
+        </p>
+        <div class="tag-row">
+          <span class="tag-pill">MoE 35B-A3B</span>
+          <span class="tag-pill">Dynamic Loss</span>
+          <span class="tag-pill">DPO</span>
+          <span class="tag-pill">Human Feedback</span>
+          <span class="tag-pill">IFEval</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-kicker">Reasoning &amp; Test-Time Scaling</span>
+          <span class="project-metric-pill">BR-Bench 0.56 · +9% SQL</span>
+        </div>
+        <h3 class="project-title">
+          <span data-i18n="en">Test-Time Self-Evolution (MNL) &amp; Directed-Graph Reasoning</span>
+          <span data-i18n="zh">推理时错题本自进化（MNL）与长上下文有向图推理</span>
+        </h3>
+        <p class="project-desc" data-i18n="en">
+          Reproduced Mistake Notebook Learning (batch-clustered Subject-Guidance + validation-gated rollback), achieving
+          training-free gains on Qwen3-8B across KaggleDBQA (+9.0%), Mind2Web (+4.1%), AIME 2024 (+3.0%), and AppWorld
+          (+1.8%). Co-built BR-Bench (380 long-prompt tasks) and directed-graph state reasoning on Qwen3.5-122B-A10B (0.56).
+        </p>
+        <p class="project-desc" data-i18n="zh">
+          复现并落地 MNL 错题本自进化框架（批次主题聚类 Subject-Guidance + 验证门控回滚），在 Qwen3-8B 上零微调全面提效；
+          联合人大高瓴实验室共创 380 条长提示词基准 BR-Bench，提出有向图状态推理替代线性推理，在 Qwen3.5-122B-A10B 上取得 0.56 综合得分。
+        </p>
+        <div class="tag-row">
+          <span class="tag-pill">Test-Time Scaling</span>
+          <span class="tag-pill">MNL</span>
+          <span class="tag-pill">Directed Graph</span>
+          <span class="tag-pill">BR-Bench</span>
+          <span class="tag-pill">Zero-SFT</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span data-i18n="en">Latest Technical Writing</span>
+        <span data-i18n="zh">最新技术文章</span>
+      </h2>
+      <a class="section-more" href="{{ '/blog/' | relative_url }}">
+        <span data-i18n="en">All Posts &rarr;</span>
+        <span data-i18n="zh">全部文章 &rarr;</span>
+      </a>
+    </div>
+
+    <div class="post-list">
+      {% for post in site.posts limit: 5 %}
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        <div class="post-card-meta">
+          <time class="mono-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <span class="meta-dot">·</span>
+          <span class="mono-meta">
+            {% assign words = post.content | number_of_words %}
+            {% assign mins = words | divided_by: 220 | plus: 1 %}
+            {{ mins }} min read
+          </span>
+          {% if post.category %}
+          <span class="meta-dot">·</span>
+          <span class="mono-meta">{{ post.category }}</span>
+          {% endif %}
+        </div>
+        <h3 class="post-card-title">{{ post.title }}</h3>
+        {% if post.subtitle %}
+        <p class="post-card-excerpt">{{ post.subtitle }}</p>
+        {% endif %}
+        {% if post.tags %}
+        <div class="tag-row">
+          {% for tag in post.tags %}
+          <span class="tag-pill">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

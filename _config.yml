@@ -1,95 +1,32 @@
-# Site settings
-title: Cash Blog
-SEOTitle: Cash Blog
-header-img: img/background_1.jpg
-email: xining.huang@uci.edu
-description: "这里是 @Cash 的个人博客"
-keyword: "Cash"
-url: "https://cashhuang.github.io/" # your host, for absolute URL
-baseurl: "" # for example, '/blog' if your blog hosted on 'host/blog'
+title: "Xining Huang (Cash)"
+description: "LLM Post-Training, Agent Evaluation & Hybrid Verifiers, Voice & Contact-Center AI"
+author:
+  name: "Xining Huang"
+  alias: "Cash"
+  email: "xiningh@uci.edu"
+  github: "CashHuangnnn"
+  avatar: "https://avatars.githubusercontent.com/u/174700106?v=4"
 
-# Publish posts or collection documents with a future date.
-future: true
+# NOTE: url and baseurl are intentionally omitted so GitHub Pages'
+# jekyll-github-metadata automatically sets them whether this repo is hosted at:
+#   - https://cashhuangnnn.github.io/cashhuang.github.io/ (current repo name)
+#   - https://cashhuangnnn.github.io/ (if renamed to CashHuangnnn.github.io)
+# Always use `| relative_url` in templates.
 
-# SNS settings
-RSS: false
-# weibo_username: cash
-# zhihu_username: cash
-github_username: CashHuangnnn
-# twitter_username: cash
-#facebook_username:  cash
-#linkedin_username:  firstname-lastname-idxxxx
-
-# Build settings
-# from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
-highlighter: rouge
-permalink: pretty
-paginate: 10
-exclude:
-  [
-    "less",
-    "node_modules",
-    "Gruntfile.js",
-    "package.json",
-    "README.md",
-    "README.zh.md",
-  ]
-anchorjs: true # if you want to customize anchor. check out line:181 of `post.html`
-# If you have timezone issue (e.g. #68) in China, uncomment to use this:
-#timezone: CN
-
-# Gems
-# from PR#40, to support local preview for Jekyll 3.0
-# make sure you have this gem installed
-# `$ gem install jekyll-paginate`
-plugins: [jekyll-paginate]
-
-# Markdown settings
-# replace redcarpet to kramdown,
-# although redcarpet can auto highlight code, the lack of header-id make the catalog impossible, so I switch to kramdown
-# document: http://jekyllrb.com/docs/configuration/#kramdown
+permalink: /blog/:year/:month/:day/:title/
 markdown: kramdown
+highlighter: rouge
 kramdown:
-  input: GFM # use Github Flavored Markdown !important
-  syntax_highlighter_opts:
-    span:
-      line_numbers: false
-    block:
-      line_numbers: true
-      start_line: 1
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
 
-# Disqus settings
-# disqus_username: cash
+plugins:
+  - jekyll-github-metadata
+  - jekyll-seo-tag
+  - jekyll-feed
 
-# Netease settings
-netease_comment: false
-
-# Analytics settings
-# Baidu Analytics
-# ba_track_id: [your track id]
-
-# Google Analytics
-ga_track_id: "UA-49627206-1" # Format: UA-xxxxxx-xx
-ga_domain: huangxuan.me
-
-# Sidebar settings
-sidebar: true # whether or not using Sidebar.
-sidebar-about-description: "大模型研究中..."
-sidebar-avatar: https://zackhxn.github.io/img/portrait.jpg
- # use absolute URL, seeing it's used in both `/` and `/about/`
-
-# Featured Tags
-featured-tags: true # whether or not using Feature-Tags
-featured-condition-size: 1 # A tag will be featured if the size of it is more than this condition value
-
-# Progressive Web Apps
-chrome-tab-theme-color: "#000000"
-service-worker: true
-
-# MathJax rendering for layout:page (e.g. post preview)
-page-mathjax: false
-# Friends
-friends:
-  [
-    { title: "Ryan", href: "https://ryanaqu.github.io/" },
-  ]
+exclude:
+  - README.md
+  - LICENSE
+  - preview_site/
