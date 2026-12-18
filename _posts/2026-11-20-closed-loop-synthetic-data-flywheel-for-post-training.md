@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "Closed-Loop Data Flywheels for Production LLM Post-Training: From Fallback Taxonomies to DPO & Curriculum Learning"
+home_title:
+  en: "Training ticket models on noisy call transcripts"
+  zh: "如何用带有转写错误的通话记录训练工单模型"
 subtitle: "Practical lessons from building multichannel banking ticket classification and summarization models under noisy real-world ASR."
 date: 2026-11-20
 category: "Post-Training"

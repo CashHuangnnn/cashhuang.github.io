@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "Training vs. Test-Time Optimization for Conversational Agents: Turn-Level Dynamic Loss, DPO Compliance, and Mistake Notebook Learning"
+home_title:
+  en: "When to fine-tune a voice agent and when to change how it reasons"
+  zh: "对话模型该微调，还是在推理时改进？"
 subtitle: "Comparing weight-space post-training (MoE SFT + Dynamic Loss + DPO) with training-free test-time scaling (MNL) and directed-graph state reasoning."
 date: 2026-09-15
 category: "LLM Optimization"

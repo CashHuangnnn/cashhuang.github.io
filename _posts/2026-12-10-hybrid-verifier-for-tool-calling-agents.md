@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "Designing a Hybrid Verifier for Tool-Calling Agents: Rubrics, Reward Hacking, and Judge Meta-Evaluation"
+home_title:
+  en: "Verifying tool calls and promises in customer support conversations"
+  zh: "如何核实客服 Agent 的工具调用和口头承诺"
 subtitle: "How to combine deterministic code rules with reference-guided binary LLM Judges for reliable agent evaluation, synthetic data admission, and RL reward modeling."
 date: 2026-12-10
 category: "Agent Evaluation"

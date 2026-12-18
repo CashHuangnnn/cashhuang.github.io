@@ -47,27 +47,14 @@
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     document.addEventListener('click', function (e) {
-      if (!nav.contains(e.target) && !menuBtn.contains(e.target)) {
+      if (e.target.closest('.nav-link') || (!nav.contains(e.target) && !menuBtn.contains(e.target))) {
         nav.classList.remove('open');
         menuBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  // 4. Avatar fallback
-  var avatar = document.querySelector('.hero-avatar');
-  if (avatar) {
-    avatar.addEventListener('error', function () {
-      var wrap = avatar.parentNode;
-      avatar.remove();
-      var fb = document.createElement('span');
-      fb.className = 'avatar-fallback';
-      fb.textContent = 'XH';
-      wrap.appendChild(fb);
-    });
-  }
-
-  // 5. Blog page search & tag filter
+  // 4. Blog page search & tag filter
   var searchInput = document.getElementById('blog-search');
   var filterBtns = document.querySelectorAll('.filter-bar button[data-tag]');
   var postCards = document.querySelectorAll('#blog-list .post-card');
@@ -110,7 +97,7 @@
     applyBlogFilter();
   }
 
-  // 6. Auto-generate Sticky Table of Contents & Code Copy buttons on Post pages
+  // 5. Auto-generate Sticky Table of Contents & Code Copy buttons on Post pages
   var postContent = document.getElementById('post-content');
   var tocNav = document.getElementById('post-toc');
   if (postContent && tocNav) {

@@ -1,0 +1,30 @@
+<svg class="hero-art" viewBox="0 0 340 260" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <pattern id="dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" stroke="none" fill="currentColor"/>
+    </pattern>
+    <path id="ticket" d="M0 10Q0 0 10 0H88L116 28V138Q116 148 106 148H10Q0 148 0 138Z"/>
+    <path id="voice" d="M0 14Q0 0 14 0H114Q128 0 128 14V68Q128 82 114 82H48L20 102V82H14Q0 82 0 68Z"/>
+  </defs>
+  <rect width="340" height="260" fill="url(#dot-grid)" opacity=".24" stroke="none"/>
+  <g stroke-dasharray="3 5" stroke-width="1.5" opacity=".65">
+    <path d="M73 135V79Q73 68 84 65L192 36M276 115L300 108Q312 105 312 118V163Q312 174 301 177L236 195M125 174V215Q125 227 137 224L220 202"/>
+  </g>
+  <g transform="translate(162 55) skewY(-15)" stroke-width="2">
+    <use href="#ticket" x="6" y="6" fill="currentColor" opacity=".18"/>
+    <use href="#ticket" fill="var(--bg-elevated)"/>
+    <path d="M88 0V20Q88 28 96 28H116" fill="var(--accent-soft)"/>
+    <path d="M21 27H60" stroke-width="5"/>
+    <path d="M21 52H94M21 66H78M21 80H90M21 94H65M21 121H50" stroke-width="3" opacity=".5"/>
+  </g>
+  <g transform="translate(40 126) skewY(-15)" stroke-width="2">
+    <use href="#voice" x="5" y="6" fill="currentColor"/>
+    <use href="#voice" fill="var(--bg-elevated)"/>
+    <path d="M24 38v6m8-14v22m8-32v42m8-29v16m8-22v28m8-41v54m8-42v30m8-23v16m8-28v40m8-33v26m8-16v6" stroke-width="3.5"/>
+  </g>
+  <circle cx="251" cy="183" r="29" fill="currentColor" stroke="var(--bg)" stroke-width="5"/>
+  <path d="m239 183 8 8 16-17" stroke="var(--bg)" stroke-width="4"/>
+  <g fill="var(--bg-elevated)" stroke-width="2">
+    <circle cx="73" cy="68" r="4"/><circle cx="125" cy="224" r="4"/><circle cx="312" cy="174" r="4"/>
+  </g>
+</svg>
