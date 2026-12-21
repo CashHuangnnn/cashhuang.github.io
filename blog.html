@@ -11,10 +11,10 @@ permalink: /blog/
       <span data-i18n="zh">技术博客</span>
     </h1>
     <p class="page-subtitle" data-i18n="en">
-      Notes and engineering deep-dives on LLM post-training, synthetic data flywheels, hybrid agent verifiers, and production evaluation.
+      I write about training and evaluating multilingual models for financial customer service, starting with the cases they get wrong.
     </p>
     <p class="page-subtitle" data-i18n="zh">
-      关于大模型后训练、合成数据飞轮、Agent 混合 Verifier 评测与工业级对齐落地的技术笔记与工程复盘。
+      从多语种金融客服里的具体错例出发，记录我如何做大模型后训练和评测。
     </p>
   </div>
 </section>
@@ -35,8 +35,7 @@ permalink: /blog/
           <span data-i18n="en">All ({{ site.posts.size }})</span>
           <span data-i18n="zh">全部 ({{ site.posts.size }})</span>
         </button>
-        {% assign sorted_tags = site.tags | sort %}
-        {% for tag in sorted_tags %}
+        {% for tag in site.tags %}
         <button class="tag-pill" type="button" data-tag="{{ tag[0] }}">#{{ tag[0] }} ({{ tag[1].size }})</button>
         {% endfor %}
       </div>
@@ -48,7 +47,7 @@ permalink: /blog/
         class="post-card"
         href="{{ post.url | relative_url }}"
         data-tags="{{ post.tags | join: '|' }}"
-        data-search="{{ post.title | escape }} {{ post.subtitle | escape }} {{ post.tags | join: ' ' | escape }} {{ post.category | escape }}"
+        data-search="{{ post.title_en | escape }} {{ post.subtitle_en | escape }} {{ post.title | escape }} {{ post.subtitle | escape }} {{ post.tags | join: ' ' | escape }} {{ post.category | escape }}"
       >
         <div class="post-card-meta">
           <time class="mono-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
@@ -56,16 +55,16 @@ permalink: /blog/
           <span class="mono-meta">
             {% assign words = post.content | number_of_words %}
             {% assign mins = words | divided_by: 220 | plus: 1 %}
-            {{ mins }} min read
+            <span data-i18n="zh">约 {{ post.minutes | default: mins }} 分钟</span><span data-i18n="en">{{ post.minutes | default: mins }} min read</span>
           </span>
           {% if post.category %}
           <span class="meta-dot">·</span>
           <span class="mono-meta">{{ post.category }}</span>
           {% endif %}
         </div>
-        <h2 class="post-card-title">{{ post.title }}</h2>
+        <h2 class="post-card-title">{% if post.title_en %}<span data-i18n="zh">{{ post.title | escape }}</span><span data-i18n="en">{{ post.title_en | escape }}</span>{% else %}{{ post.title | escape }}{% endif %}</h2>
         {% if post.subtitle %}
-        <p class="post-card-excerpt">{{ post.subtitle }}</p>
+        <p class="post-card-excerpt">{% if post.subtitle_en %}<span data-i18n="zh">{{ post.subtitle | escape }}</span><span data-i18n="en">{{ post.subtitle_en | escape }}</span>{% else %}{{ post.subtitle | escape }}{% endif %}</p>
         {% endif %}
         {% if post.tags %}
         <div class="tag-row">

@@ -1103,3 +1103,51 @@ html[data-theme="dark"] .highlight .nb { color: #60A5FA; }
   .hero-grid, #projects .container, #writing .container,
   .header-inner, .footer-inner { padding-inline: 1.1rem; }
 }
+
+/* Comparison of recorded predictions in the refund case study */
+.post-title, .post-card-title { text-wrap: balance; }
+.post-main { min-width: 0; overflow-wrap: anywhere; }
+.refund-demo {
+  margin: 1.35rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+.refund-demo > input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0 .45rem 0 0; vertical-align: middle; }
+.refund-demo > label { cursor: pointer; font-weight: 600; color: var(--accent); }
+.refund-demo .utterance { margin: .7rem 0; font-size: 1.05rem; }
+.refund-demo .utterance strong { color: var(--accent); }
+.refund-demo .translation { display: block; color: var(--text-secondary); font-size: .92rem; }
+.refund-demo dl { margin: .8rem 0 .35rem; }
+.refund-demo dl > div { display: grid; grid-template-columns: 1fr auto; gap: .55rem; align-items: baseline; border-top: 1px solid var(--border); padding: .5rem 0; }
+.refund-demo dt, .refund-demo dd { margin: 0; font-size: .92rem; }
+.refund-demo dd { font-weight: 600; }
+.refund-demo .prediction-error { color: #b54220; }
+html[data-theme="dark"] .refund-demo .prediction-error { color: #ffa486; }
+.refund-demo > input:checked ~ * .without-tail,
+.refund-demo > input:not(:checked) ~ * .with-tail { display: none; }
+.refund-demo figcaption, .prose .study-note { color: var(--text-secondary); font-size: .86rem; line-height: 1.65; }
+.prose table.study {
+  display: table;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  margin: 1.2rem 0 .7rem;
+}
+.study caption { text-align: left; font-weight: 600; margin: 0 0 .6rem; }
+.study tbody th { background: transparent; font-weight: 500; }
+.study tr > :not(:first-child) { text-align: right; }
+.study td { white-space: nowrap; }
+.study .focus-row > * { background: var(--accent-soft); font-weight: 650; }
+.prose details { margin: 1rem 0 1.5rem; padding: .7rem 1rem; background: var(--bg-subtle); border-radius: var(--radius-sm); }
+.prose summary { cursor: pointer; color: var(--accent); font-weight: 550; }
+.prose details p { margin: .8rem 0 0; }
+.prose .equation { font-family: var(--font-mono); font-size: .91rem; line-height: 1.85; }
+@media (max-width: 540px) {
+  .post-shell { padding: 1.6rem 1.08rem 2.5rem; }
+  .refund-demo { padding: .85rem; }
+  .prose table.study { font-size: .79rem; }
+  .study tr > * { padding: .5rem .32rem; }
+  .post-card { padding: 1rem; }
+  .post-title { font-size: 1.55rem; line-height: 1.38; }
+}

@@ -60,8 +60,22 @@
   var postCards = document.querySelectorAll('#blog-list .post-card');
   var emptyState = document.getElementById('blog-empty');
 
+  if (searchInput) {
+    var localizeSearch = function () {
+      var zh = root.getAttribute('data-lang') === 'zh';
+      searchInput.placeholder = zh ? '搜索标题、关键词或标签' : 'Search titles, keywords or tags';
+      searchInput.setAttribute('aria-label', zh ? '搜索技术博客' : 'Search blog posts');
+    };
+    localizeSearch();
+    if (langBtn) langBtn.addEventListener('click', localizeSearch);
+  }
+
   if (postCards.length > 0) {
     var activeTag = new URLSearchParams(window.location.search).get('tag') || '';
+
+    if (!Array.from(filterBtns).some(function (btn) { return btn.dataset.tag === activeTag; })) {
+      activeTag = '';
+    }
 
     function applyBlogFilter() {
       var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
@@ -112,7 +126,12 @@
         }
         var a = document.createElement('a');
         a.href = '#' + h.id;
-        a.textContent = h.textContent;
+        var translations = h.querySelectorAll('span[data-i18n]');
+        if (translations.length) {
+          translations.forEach(function (label) { a.appendChild(label.cloneNode(true)); });
+        } else {
+          a.textContent = h.textContent;
+        }
         a.className = 'toc-link ' + (h.tagName.toLowerCase() === 'h3' ? 'toc-h3' : 'toc-h2');
         tocNav.appendChild(a);
       });
