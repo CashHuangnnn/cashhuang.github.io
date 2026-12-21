@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "一句「谢谢」，为什么让模型把已办结的退款判成了拒绝？"
-title_en: "Why did “thank you” turn a completed refund into a rejection?"
+title: "印尼语客服摘要里的「已经」"
+title_en: "Where “already” belongs in an Indonesian call summary"
 home_title:
-  zh: "一句「谢谢」，为什么让模型把已办结的退款判成了拒绝？"
-  en: "Why did “thank you” turn a completed refund into a rejection?"
-subtitle: "在印尼语客服摘要里，我用 OPD 和 Masked NPO 纠正办结状态，也追踪每次训练把多少原本正确的工单改错了。"
-subtitle_en: "A case study in Indonesian support summaries, on-policy distillation and Masked NPO. I tracked both the errors training fixed and the ones it introduced."
-excerpt: "从印尼语退款对话出发，拆解在线蒸馏、DPO、Masked NPO 与梯度投影。分别复盘 8B 自蒸馏、30B 到 8B 的业务训练和合成小模型实验。"
+  zh: "印尼语客服摘要里的「已经」"
+  en: "Where “already” belongs in an Indonesian call summary"
+subtitle: "坐席说退款申请已经提交。到了模型写的工单里，钱已经到账了。"
+subtitle_en: "The agent said the refund request had been submitted. The model wrote that the money had reached the account."
+excerpt: "在银行做印尼语客服摘要，怎么让模型分清申请已提交和退款已到账？从两轮自蒸馏里改错的五条工单，写到 OPD、DPO 和 Masked NPO 的几次实验。"
 date: 2026-12-21
 permalink: /blog/2026/12/21/masked-npo-refund-status/
 category: "Post-training"
@@ -15,9 +15,133 @@ tags: [OPD, DPO, "Masked NPO", AICC]
 minutes: 6
 ---
 
+<p data-i18n="zh">拿退款工单举个例子。把坐席的话简化成两句印尼语。</p>
+<p data-i18n="en">Here’s a simplified version of a refund case from my work on Indonesian call summaries.</p>
 
-<p data-i18n="zh">客户问，今天早上那笔退款有进展吗？坐席查过记录，说系统里原先的拒绝状态已经更正，流程已办结。模型读完，判了「已办结」。我在坐席答复末尾加了一句印尼语 <em lang="id">Terima kasih.</em>（谢谢），它又把那笔退款判回了「拒绝」。</p>
-<p data-i18n="en">A customer asked about a refund from that morning. The agent checked the record, explained that the earlier rejection had been corrected and confirmed the case was complete. The model got it right. I appended two Indonesian words, <em lang="id">Terima kasih.</em> (“Thank you.”), and the prediction flipped back to “rejected.”</p>
+<blockquote lang="id">
+  <p>Permohonan pengembalian dana <strong>sudah diajukan</strong>. Dana <strong>diperkirakan masuk</strong> ke rekening dalam tiga hari kerja.</p>
+</blockquote>
+
+<p data-i18n="zh">第一句里有个 <em lang="id">sudah</em>，就是「已经」。后面跟着 <em lang="id">diajukan</em>，连起来是「申请已经提交」。第二句说到钱，坐席用的是 <em lang="id">diperkirakan</em>，预计三个工作日到账。</p>
+<p data-i18n="en">The first sentence says the request has already been submitted. That’s <em lang="id">sudah diajukan</em>. The second sentence is about the money, and the verb to watch is <em lang="id">diperkirakan</em>. The credit is expected within three working days.</p>
+
+<p data-i18n="zh">模型写成了 <em lang="id">Dana sudah masuk ke rekening.</em> 钱已经到账了。</p>
+<p data-i18n="en">The draft in this example reads <em lang="id">Dana sudah masuk ke rekening.</em> The money is already in the account.</p>
+
+<p data-i18n="zh">我做的这套模型要往银行工单里填两个字段。<code>ringkasan</code> 是通话摘要，<code>catatan</code> 是留给下一位坐席的备注。假如客户第四天又打来，说钱还没到，接电话的坐席得从这两栏里看出，上次说的是几天，现在该查哪一步。写错一个「已经」，可能就得回去翻录音了。</p>
+<p data-i18n="en">I was filling two fields in the bank’s ticketing system, <code>ringkasan</code> for the call summary and <code>catatan</code> for the next agent’s notes. Say the customer calls back on day four, still waiting. The agent needs to know what the customer was told and where to pick up the investigation. With “already” in the wrong place, they’re back to listening to the call.</p>
+
+<h2 id="pilot"><span data-i18n="zh">训练前后，都是 208 条</span><span data-i18n="en">208 passes before training, 208 after</span></h2>
+
+<p data-i18n="zh">早期我拿 Qwen3-8B 做过一轮在线自蒸馏（OPSD），对照组直接做监督微调（SFT）。</p>
+<p data-i18n="en">An early Qwen3-8B run is the reason I still look at individual tickets when I compare checkpoints. I ran on-policy self-distillation (OPSD) alongside ordinary supervised fine-tuning (SFT).</p>
+
+<p data-i18n="zh">原来的测试集有 369 条，其中 153 条这轮训练用过，先剔掉。剩下 216 条，训练前能过 208 条。两边都跑完两个 epoch，再测一遍。</p>
+<p data-i18n="en">Of the 369 conversations in the original test set, 153 had been used in that round of training. I set them aside. The starting checkpoint passed 208 of the remaining 216. Here’s where the two runs ended up after two epochs.</p>
+
+<table class="study">
+  <caption><span data-i18n="zh">同一起点，216 条未参与该轮训练的对话</span><span data-i18n="en">Same starting model, 216 conversations outside that training run</span></caption>
+  <thead><tr><th scope="col"><span data-i18n="zh">评测项</span><span data-i18n="en">Measure</span></th><th scope="col"><span data-i18n="zh">直接 SFT</span><span data-i18n="en">Direct SFT</span></th><th scope="col">8B OPSD</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span data-i18n="zh">通过数</span><span data-i18n="en">Passes</span></th><td>204 / 216</td><td>208 / 216</td></tr>
+    <tr><th scope="row"><span data-i18n="zh">起点答错，训练后答对</span><span data-i18n="en">Errors fixed</span></th><td>5 / 8</td><td>5 / 8</td></tr>
+    <tr class="focus-row"><th scope="row"><span data-i18n="zh">起点答对，训练后答错</span><span data-i18n="en">Regressions</span></th><td>9 / 208</td><td>5 / 208</td></tr>
+    <tr><th scope="row"><span data-i18n="zh">4 张 A100 训练用时</span><span data-i18n="en">Time on 4 A100s</span></th><td><span data-i18n="zh">8 分 10 秒</span><span data-i18n="en">8m 10s</span></td><td><span data-i18n="zh">18 分 52 秒</span><span data-i18n="en">18m 52s</span></td></tr>
+  </tbody>
+</table>
+
+<p data-i18n="zh">只看第一行，OPSD 比 SFT 高 1.85 个百分点。往下看，原来做错的 8 条，两边各救回来 5 条。差距全在原来做对的 208 条里。SFT 改错了 9 条，OPSD 改错了 5 条。</p>
+<p data-i18n="en">The top row gives OPSD a lead of 1.85 percentage points. But both runs fixed five of the eight original errors. The whole gap came from the 208 cases the starting checkpoint had passed. SFT broke nine of them. OPSD broke five.</p>
+
+<p data-i18n="zh">所以我花了两倍多的训练时间，跟起点一比，改对 5 条，又改错 5 条。总数没动，工单换了一批。后面我再看新版本，习惯先把那几条从对变错的挑出来。</p>
+<p data-i18n="en">So I’d spent more than twice the SFT training time to make five fixes and introduce five errors. Same total, different tickets. Since then, the first thing I pull up when I evaluate a new checkpoint is the list of cases it used to get right.</p>
+
+<details>
+  <summary><span data-i18n="zh">直接对比两个终点，为什么又是 9 条和 5 条？</span><span data-i18n="en">A note on the paired counts</span></summary>
+
+<p data-i18n="zh">表里的参照都是训练前的模型。如果直接拿两版终点互相比，SFT 没过、OPSD 过了的有 9 条，反过来有 5 条。数字碰巧一样，比的是两件事。双侧配对检验 p = 0.424，这一轮还看不出哪种方法有稳定优势。</p>
+<p data-i18n="en">The table compares each run with the starting checkpoint. Comparing the endpoints to each other, OPSD passed nine cases that SFT failed and failed five that SFT passed. The counts happen to be the same. The two-sided paired test gave p = 0.424, too little evidence here for a consistent advantage.</p>
+
+</details>
+
+<h2 id="prefix"><span data-i18n="zh">让 30B 跟着 8B 的错稿往下读</span><span data-i18n="en">Letting the teacher read the student’s mistakes</span></h2>
+
+<p data-i18n="zh">后来换 Qwen3-30B-A3B 当老师，线上要用的还是 Qwen3-8B。我给 30B 多看了一份材料，里面标了哪一轮、坐席具体说了什么。8B 自己往下写，写到哪儿，30B 就看到哪儿。每一步都算学生到教师的全词表反向 KL，这部分就是在线蒸馏（OPD）。</p>
+<p data-i18n="en">For the next runs I kept Qwen3-8B as the model to serve and brought in Qwen3-30B-A3B as the teacher. Only the teacher got the extra evidence, including the exact turns where the agent confirmed something. The student wrote its own summary. At each step the teacher saw that prefix, and I computed full-vocabulary reverse KL from student to teacher. That was the on-policy distillation (OPD) part.</p>
+
+<p data-i18n="zh">这里有个挺别扭的地方。还是拿退款说，假设 8B 已经写到了这儿。</p>
+<p data-i18n="en">There’s an awkward point in the refund example. Imagine the student has got this far.</p>
+
+<blockquote><p><span data-i18n="zh">客户申请退款，客服已完成退款，资金……</span><span data-i18n="en">The customer requested a refund. The agent completed it, and the funds…</span></p></blockquote>
+
+<p data-i18n="zh">你顺着读，多半也会想往后接「已经到账」。老师手里虽然有原文，眼前这半句却是学生写错的。它可能在「完成退款」这里很不同意，到了「已经到账」，给出的分布反倒跟学生差不多。</p>
+<p data-i18n="en">I’d be tempted to finish that with “have been credited” myself. The teacher has the source, but it also has the student’s mistake right in front of it. It might disagree strongly at “completed” and give almost the same next-token distribution as the student by the time it gets to “credited.”</p>
+
+<p data-i18n="zh">我的做法是把历史错稿留下来，对照录音转写，能少改一个字就少改一个字。原稿和修复稿配成一对，拿去做 DPO。这样「已完成退款」接「已经到账」读起来再顺，整份摘要跟原话对不上，还是会输给修复稿。第一版按 0.7 OPD + 0.3 DPO 跑。</p>
+<p data-i18n="en">I kept old drafts, checked them against the transcripts and changed as little as possible. Each draft and its repair became a preference pair for DPO. Now the smooth continuation could still lose to the version that got the case right. The first run used 0.7 OPD + 0.3 DPO.</p>
+
+<h2 id="mask"><span data-i18n="zh">我特意把「客户」改成了「用户」</span><span data-i18n="en">One edit I slipped into the repair</span></h2>
+
+<p data-i18n="zh">后来我想直接压低错稿里那几个词的概率。整段做负偏好优化（NPO），连开头那句「客户申请退款」也得跟着挨罚。最省事的办法是对两份稿子做个 diff，改过哪儿就罚哪儿。</p>
+<p data-i18n="en">Next I wanted to lower the probability of the offending words directly. Full-sequence negative preference optimization (NPO) would also penalize “the customer requested a refund,” which was perfectly accurate. The obvious shortcut was to diff the two drafts and penalize whatever changed.</p>
+
+<p data-i18n="zh">为了试试这个办法，我在修复稿里多改了一个词。</p>
+<p data-i18n="en">I slipped an extra edit into the repair to test that idea.</p>
+
+<blockquote>
+  <p><span data-i18n="zh">原稿　<strong>客户</strong>申请退款，客服已<strong>完成退款</strong>，资金<strong>已经</strong>到账。</span><span data-i18n="en">Draft　The <strong>customer</strong> requested a refund. The agent <strong>completed the refund</strong>. The funds <strong>have already arrived</strong>.</span></p>
+  <p><span data-i18n="zh">修复　<strong>用户</strong>申请退款，客服已<strong>提交退款申请</strong>，资金<strong>预计三个工作日</strong>到账。</span><span data-i18n="en">Repair　The <strong>client</strong> requested a refund. The agent <strong>submitted the request</strong>. The funds <strong>should arrive within three working days</strong>.</span></p>
+</blockquote>
+
+<p data-i18n="zh">「客户」改「用户」，diff 抓得很准。可我显然不想教模型以后少用「客户」这个词。</p>
+<p data-i18n="en">The diff caught “customer” just fine. I had no interest in teaching a banking model to use the word “customer” less often.</p>
+
+<p data-i18n="zh">最后我拿三样东西取交集。Judge 对着原话标出来的事实错误，修复时从原稿删掉或替换的部分，还有 JSON 字段值的范围。只有同时落在这三处的 token 才算负向损失。下文的 Masked NPO 就是这个做法。</p>
+<p data-i18n="en">I ended up intersecting three sets of spans in the draft. The judge had to flag a factual error against the transcript, the repair had to delete or replace the text, and the token had to be inside a JSON value. Only tokens that met all three conditions got the negative loss. That’s what I mean by Masked NPO here.</p>
+
+<p data-i18n="zh">我把中文例句手工切成 11 段，反传一次，逐段看梯度。两处事实错误都有梯度，其余 9 段在这项损失下的梯度都是零。再故意把到账状态的标注删掉，第二处的梯度也跟着没了。这个办法有多依赖 Judge 的召回率，跑一遍就很清楚。</p>
+<p data-i18n="en">I split the Chinese draft into 11 spans by hand and inspected the gradients after one backward pass. Both factual errors got a direct penalty. The other nine spans were clear. Then I removed the judge’s label for the credit status. The second penalty vanished with it. That little check made the cost of a missed label very concrete.</p>
+
+<details>
+  <summary><span data-i18n="zh">Masked NPO 的实现细节</span><span data-i18n="en">Implementation notes for Masked NPO</span></summary>
+
+<p data-i18n="zh">我先按 token 对齐两稿，再用原稿序列化后的字符偏移检查边界。一个 token 要完整落在错误区间和字段值内部才保留，键名和引号都跳过。每条样本单独算，在选中的位置上，把学生和冻结参考模型的对数概率之差取平均，记为 u。</p>
+<p data-i18n="en">I align the two token sequences and check character offsets in the serialized draft. Each selected token must sit entirely inside both an error span and a field value. Keys and quotes are out. For each example, u is the average difference between student and frozen-reference log probabilities at the selected positions.</p>
+
+<p class="equation">L<sub>mask</sub> = (2 / β) · softplus(βu)<br>∂L<sub>mask</sub> / ∂u = 2 · sigmoid(βu)</p>
+
+<p data-i18n="zh">相对参考模型，错词的概率已经很低时，继续往下压的力度就小了。掩码为空的样本不进平均，整批都空就返回可求导的零。还有个容易漏的情况，假如原稿压根没写「三个工作日」，就没有对应的词可以罚，这类遗漏还得靠修复稿做正向监督。</p>
+<p data-i18n="en">As the offending tokens become less likely relative to the reference, the penalty tapers off. I exclude empty masks from the average and return a differentiable zero for an empty batch. One catch is omission. If the draft leaves out “three working days” altogether, there’s no token there to penalize. I still need the repair for positive supervision.</p>
+
+</details>
+
+<div id="business">
+<p data-i18n="zh">到第二版，修复稿只用来定位，具体怎么写交给 OPD 的老师去带。另外，原模型做对的样本我也留了一份，加上 Reference KL，尽量让这部分输出少变。两版在业务摘要上的结果放在一起看。</p>
+<p data-i18n="en">In the second run the repair located the error and the OPD teacher guided the wording. I also kept examples the starting model had got right and added reference KL to limit drift on those. Here’s how the two runs did on the actual summary task.</p>
+</div>
+
+<table class="study">
+  <caption><span data-i18n="zh">业务摘要评测 · 两组都与直接 SFT 比较</span><span data-i18n="en">Business summary evaluation · both runs compared with direct SFT</span></caption>
+  <thead><tr><th scope="col"><span data-i18n="zh">训练方法</span><span data-i18n="en">Training method</span></th><th scope="col"><span data-i18n="zh">相对直接 SFT</span><span data-i18n="en">Gain over direct SFT</span></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0.7 OPD + 0.3 DPO</th><td><span data-i18n="zh">+4.14 个百分点</span><span data-i18n="en">+4.14 pp</span></td></tr>
+    <tr class="focus-row"><th scope="row">OPD + Masked NPO + Reference KL</th><td><span data-i18n="zh">+4.86 个百分点</span><span data-i18n="en">+4.86 pp</span></td></tr>
+  </tbody>
+</table>
+
+<p data-i18n="zh">两版相差 0.72 个百分点。这个差值我没法全算给掩码，毕竟损失函数换了，还多了 Reference KL。要单独看把惩罚范围缩小有没有用，我还得补一组只改掩码的对照。</p>
+<p data-i18n="en">Both gains are over direct SFT. The gap between runs was 0.72 percentage points, but I’d changed the loss and added reference KL at the same time. To isolate the effect of the mask, I needed a comparison where that was the only thing I changed.</p>
+
+<h2 id="ablation"><span data-i18n="zh">给同一批对话加了句「谢谢」</span><span data-i18n="en">The two words I added to the test set</span></h2>
+
+<p data-i18n="zh">这次我在 CPU 上跑了个很小的实验。模型总共 2,787 个参数，喂的是用印尼语模板拼出来的对话。也不用写长摘要了，按顺序报三个编号，什么业务、坐席做了什么、最后办到哪一步。三个都对才算过。</p>
+<p data-i18n="en">For that comparison I ran a tiny experiment on CPU. The model had 2,787 parameters. I fed it synthetic Indonesian dialogues and had it predict three IDs in order, one each for the topic, the agent’s action and the final status. All three had to match.</p>
+
+<p data-i18n="zh">常规的 800 条，七组全对。又拿了 150 条专门放否定、改口和旧状态进去，最低的一组都能到 99.20%。这套题出得太容易了。</p>
+<p data-i18n="en">All seven methods got all 800 routine cases right. On another 150 with negations, corrections and references to an earlier status, the lowest mean was 99.20%. I’d made the test too easy.</p>
+
+<p data-i18n="zh">小模型的输入里，我单独给坐席最后两个词留了位置。干脆把这两个位置占掉试试。我给后面这 150 条每条末尾都添了一句 <em lang="id">Terima kasih.</em>，印尼语的「谢谢」。</p>
+<p data-i18n="en">I’d given the last two words of the agent’s reply their own input features. So I tried taking those slots away. I appended <em lang="id">Terima kasih.</em>, Indonesian for “thank you,” to every one of the 150 replies.</p>
 
 <figure class="refund-demo">
   <input type="checkbox" id="add-thanks" checked>
@@ -35,107 +159,11 @@ minutes: 6
     <div><dt>OPD + Masked NPO</dt><dd><span data-i18n="zh">已办结</span><span data-i18n="en">Complete</span></dd></div>
 
   </dl>
-  <figcaption><span data-i18n="zh">合成对话 · 随机种子 11 · 切换勾选可对照两次已记录的预测，正确答案均为「已办结」。</span><span data-i18n="en">Synthetic dialogue · seed 11 · Toggle to compare recorded predictions. The correct status is “complete” in both versions.</span></figcaption>
+  <figcaption><span data-i18n="zh">这条合成对话的正确答案是「已办结」。取消勾选可以看原句的预测结果。两次都用随机种子 11。</span><span data-i18n="en">Synthetic dialogue · seed 11 · Toggle to compare recorded predictions. The correct status is “complete” in both versions.</span></figcaption>
 </figure>
 
-<p data-i18n="zh">这个翻转出现在一个只有 <strong>2,787 个参数的合成实验模型</strong>里。它把坐席最后两个词单独当作特征。「谢谢」占掉了这两个位置，而且没在训练词表里出现过。原来的状态词还在词袋里，句末那条线索却消失了。</p>
-<p data-i18n="en">The flip came from a <strong>2,787-parameter model trained on synthetic dialogues</strong>. It gave the last two words of the agent’s reply their own features. The closing phrase occupied both slots and was outside the training vocabulary. The words describing completion were still in the bag of words, but the positional cue was gone.</p>
-
-<p data-i18n="zh">做银行客服摘要时，我一直担心另一种更隐蔽的退步。为了少把「已提交」写成「已办结」，模型会不会连真的办结也不敢写了？这就是我做这个小实验的原因。</p>
-<p data-i18n="en">This was a small way to investigate a question from my work on banking summaries. If I train a model to stop turning “submitted” into “complete,” will it also stop reporting genuine completions?</p>
-
-<h2 id="pilot"><span data-i18n="zh">8B 试点里，多通过的四条从哪来？</span><span data-i18n="en">Where the four extra passes came from</span></h2>
-
-<p data-i18n="zh">实际任务是把印尼语对话整理成两个 JSON 字段。<code>ringkasan</code> 写摘要，<code>catatan</code> 留给下一位坐席。客户这一通电话可以结束，退款却可能还在路上。把「预计三个工作日到账」写成「已经到账」，接手的人就少了一件该追踪的事。</p>
-<p data-i18n="en">In the real task, the model writes two JSON fields from an Indonesian conversation. <code>ringkasan</code> summarizes the call and <code>catatan</code> leaves notes for the next agent. A call can end while a refund is still pending. Replacing “expected within three working days” with “already credited” can erase a follow-up from the record.</p>
-
-<p data-i18n="zh">我先回看了 Qwen3-8B 的在线自蒸馏（OPSD）试点。原来 369 条对话里，153 条进入过该轮训练。我把它们排除，只比较剩余 216 条，两个模型都取训练两轮结束时的权重。</p>
-<p data-i18n="en">I went back to a Qwen3-8B on-policy self-distillation (OPSD) pilot. Of 369 evaluation conversations, 153 had entered that round of training. I excluded those and compared the two models on the remaining 216 after two epochs each.</p>
-
-<table class="study">
-  <caption><span data-i18n="zh">同一起点，216 条未参与该轮训练的对话</span><span data-i18n="en">Same starting model, 216 conversations outside that training run</span></caption>
-  <thead><tr><th scope="col"><span data-i18n="zh">评测项</span><span data-i18n="en">Measure</span></th><th scope="col"><span data-i18n="zh">直接 SFT</span><span data-i18n="en">Direct SFT</span></th><th scope="col">8B OPSD</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><span data-i18n="zh">通过数</span><span data-i18n="en">Passes</span></th><td>204 / 216</td><td>208 / 216</td></tr>
-    <tr><th scope="row"><span data-i18n="zh">起点答错，训练后答对</span><span data-i18n="en">Errors fixed</span></th><td>5 / 8</td><td>5 / 8</td></tr>
-    <tr class="focus-row"><th scope="row"><span data-i18n="zh">起点答对，训练后答错</span><span data-i18n="en">Regressions</span></th><td>9 / 208</td><td>5 / 208</td></tr>
-    <tr><th scope="row"><span data-i18n="zh">4 张 A100 训练用时</span><span data-i18n="en">Time on 4 A100s</span></th><td><span data-i18n="zh">8 分 10 秒</span><span data-i18n="en">8m 10s</span></td><td><span data-i18n="zh">18 分 52 秒</span><span data-i18n="en">18m 52s</span></td></tr>
-  </tbody>
-</table>
-
-<p data-i18n="zh">两组都改对了 5 条旧错题。<strong>自蒸馏多通过的 4 条，全部可以由少改坏 4 条解释。</strong>它比直接监督微调（SFT）高 1.85 个百分点，总通过数和训练起点一样。把两组输出逐条配对，自蒸馏相对 SFT 有 9 条由错变对、5 条由对变错，双侧检验 p = 0.424。只凭这轮结果，我还不能断言自蒸馏稳定胜出。</p>
-<p data-i18n="en">Both methods fixed five old errors. <strong>All four additional passes under OPSD came from four fewer regressions.</strong> It finished 1.85 percentage points above direct supervised fine-tuning (SFT) and tied the starting model. Comparing the two endpoints directly, OPSD gained nine cases and lost five (two-sided paired test, p = 0.424). That is too little evidence to claim a consistent advantage.</p>
-
-<h2 id="prefix"><span data-i18n="zh">错了前半句，后半句却很顺</span><span data-i18n="en">How a wrong prefix changes the next word</span></h2>
-
-<blockquote>
-  <p><span data-i18n="zh"><strong>坐席</strong>　退款申请已提交，预计三个工作日到账。</span><span data-i18n="en"><strong>Agent</strong>　The refund request has been submitted. Expect the credit within three working days.</span></p>
-  <p><span data-i18n="zh"><strong>错稿</strong>　客户申请退款，客服已完成退款，资金已经到账。</span><span data-i18n="en"><strong>Draft</strong>　The customer requested a refund. The agent completed it and the money has been credited.</span></p>
-</blockquote>
-
-<p data-i18n="zh">在后续的在线蒸馏（OPD）训练里，Qwen3-8B 自己写摘要。Qwen3-30B-A3B 额外看到核验过的原话和轮次，沿着学生已经写出的前文，在每个有效位置给出下一个 token 的分布。训练时计算全词表反向 KL，方向是从学生到教师。</p>
-<p data-i18n="en">In the subsequent on-policy distillation (OPD) run, Qwen3-8B writes the summary. Qwen3-30B-A3B also sees verified evidence and turn numbers, then predicts the next token at each valid position along the student’s own prefix. Training uses full-vocabulary reverse KL from student to teacher.</p>
-
-<p data-i18n="zh">读到「客服已」时，教师有理由反对接「完成退款」。可学生一旦写出了「完成退款」，再接「资金已经到账」就很顺。教师和学生在第二处的分布可能靠得很近。此时我还需要一次独立的判断，把整份回答拿回原话里核对。</p>
-<p data-i18n="en">After “the agent,” the teacher may strongly disfavor “completed the refund.” Once the student has written it, “the money has been credited” sounds plausible. The two distributions can converge at that second error. I wanted another check that went back to the call and judged the whole answer.</p>
-
-<p data-i18n="zh">我保留模型错稿，只修复有证据的错误，用修复稿和原稿构建偏好对。第一组联合训练用 <strong>0.7 OPD + 0.3 DPO</strong>，让直接偏好优化（DPO）给整份修复稿更高的相对偏好。接下来遇到的问题是，一段很长的笔记里只有两个词写错，负向训练该覆盖哪里？</p>
-<p data-i18n="en">I paired the original draft with a minimal, evidence-backed repair. The first joint run used <strong>0.7 OPD + 0.3 DPO</strong>. Direct preference optimization (DPO) favors the repaired answer over the draft relative to a frozen reference. That left a question about scope. When just two words are wrong in a long note, which tokens should receive a penalty?</p>
-
-<h2 id="mask"><span data-i18n="zh">三处改动，为什么只罚两处？</span><span data-i18n="en">Three edits, two factual errors</span></h2>
-
-<p data-i18n="zh">我给修复稿故意加了一次润色，把「客户」换成「用户」。另外两处把「完成退款」改成「提交退款申请」，把「已经」改成「预计三个工作日」。三处都有编辑差异，只有后两处改变了事实。</p>
-<p data-i18n="en">I added a stylistic edit to the repair, changing “customer” to “client.” The other two edits changed “completed the refund” to “submitted the request” and “already” to “expected within three working days.” A diff sees three changes. Only the last two correct facts.</p>
-
-<p data-i18n="zh">我把负偏好优化（NPO）限制在<strong>原稿</strong>上同时满足三个条件的 token，这就是这里的 Masked NPO。</p>
-<p data-i18n="en">I restricted negative preference optimization (NPO) to tokens in the <strong>original draft</strong> that pass all three checks. I call this version Masked NPO.</p>
-
-<ol>
-  <li><span data-i18n="zh">评审对照原话，确认这段文字有事实错误。</span><span data-i18n="en">The judge finds a factual error against the source conversation.</span></li>
-  <li><span data-i18n="zh">修复稿删除或替换了原稿里的这段文字。</span><span data-i18n="en">The repair deletes or replaces this span of the draft.</span></li>
-  <li><span data-i18n="zh">这个 token 完整落在 JSON 字段值内部，避开键名、引号和分隔符。</span><span data-i18n="en">The token lies entirely inside a JSON value, excluding keys, quotes and separators.</span></li>
-</ol>
-
-<p data-i18n="zh">手工把错稿切成 11 段做梯度检查。整段 NPO 会让 9 段正确内容也直接受罚。只看编辑差异还会罚到「客户」。取交集后，两处错误都受到惩罚，其他 9 段都避开了。要是评审漏标「已经到账」，这处惩罚也随之消失。</p>
-<p data-i18n="en">I split the draft into 11 spans for a gradient check. Full-sequence NPO directly penalized all nine correct spans as well. An edit-only mask still penalized “customer.” The intersection isolated both errors and spared the other nine spans. When I deliberately removed the judge’s label for the credit status, that penalty disappeared too.</p>
-
-<details>
-  <summary><span data-i18n="zh">实现细节 · 掩码、损失和空样本</span><span data-i18n="en">Implementation · mask, loss and empty examples</span></summary>
-
-<p data-i18n="zh">把错稿与修复稿按 token 对齐，只取删除和替换操作在错稿一侧的区间。用错稿序列化后的字符偏移核对另外两项条件。每条样本在选中位置对学生与冻结参考模型的对数概率差取均值，记作 u。</p>
-<p data-i18n="en">Align the token sequences and take the draft side of deletions and replacements. Check the other two constraints using character offsets in the serialized draft. For each example, let u be the mean student log probability minus the frozen reference log probability over selected positions.</p>
-
-<p class="equation">L<sub>mask</sub> = (2 / β) · softplus(βu)<br>∂L<sub>mask</sub> / ∂u = 2 · sigmoid(βu)</p>
-
-<p data-i18n="zh">错误片段相对参考模型的概率越低，继续压制它的力度就越小。空掩码样本跳过这项损失，整批为空则返回可求导的零。要是摘要漏写了时限，原稿里没有对应的错词可罚，这时还得用修复稿做正向监督。</p>
-<p data-i18n="en">As the erroneous span becomes less likely relative to the reference, the penalty weakens. Skip empty masks in the batch average and return a differentiable zero if all are empty. A missing deadline has no erroneous token in the draft. That omission still needs positive supervision from the repair.</p>
-
-</details>
-
-<h2 id="business"><span data-i18n="zh">30B 教师带来的两组业务结果</span><span data-i18n="en">Two runs with a 30B teacher</span></h2>
-
-<p data-i18n="zh">回到长对话摘要。我用 Qwen3-30B-A3B 做教师，Qwen3-8B 做学生，完成了两组训练。第一组把最小修复稿当作 DPO 的偏好答案。第二组保留 OPD，用修复稿定位错处，在原稿上做 Masked NPO，并在原模型答对的样本上用 Reference KL 约束分布漂移。</p>
-<p data-i18n="en">Back on long support conversations, I trained Qwen3-8B with Qwen3-30B-A3B as the teacher. The first run used the minimal repair as DPO’s preferred answer. The second kept OPD, used the repair to locate errors for Masked NPO and applied reference KL on previously correct examples to limit drift.</p>
-
-<table class="study">
-  <caption><span data-i18n="zh">业务摘要评测 · 两组都与直接 SFT 比较</span><span data-i18n="en">Business summary evaluation · both runs compared with direct SFT</span></caption>
-  <thead><tr><th scope="col"><span data-i18n="zh">训练方法</span><span data-i18n="en">Training method</span></th><th scope="col"><span data-i18n="zh">相对直接 SFT</span><span data-i18n="en">Gain over direct SFT</span></th></tr></thead>
-  <tbody>
-    <tr><th scope="row">0.7 OPD + 0.3 DPO</th><td><span data-i18n="zh">+4.14 个百分点</span><span data-i18n="en">+4.14 pp</span></td></tr>
-    <tr class="focus-row"><th scope="row">OPD + Masked NPO + Reference KL</th><td><span data-i18n="zh">+4.86 个百分点</span><span data-i18n="en">+4.86 pp</span></td></tr>
-  </tbody>
-</table>
-
-<p data-i18n="zh">两组相差 0.72 个百分点。偏好损失和参考约束都变了，单凭这组结果拆不出掩码自身的贡献。我想把问题缩小一点。如果其他条件相同，只把负向监督从整段挪到错处，已经答对的字段能保住多少？</p>
-<p data-i18n="en">The gap was 0.72 percentage points. Both the preference loss and the reference constraint changed, so this comparison cannot isolate the mask. I wanted a narrower test. With everything else fixed, how many correct fields survive when the penalty applies only to errors?</p>
-
-<h2 id="ablation"><span data-i18n="zh">加上「谢谢」后，哪些工单变了？</span><span data-i18n="en">What changed after “thank you”?</span></h2>
-
-<p data-i18n="zh">下面是单独做的合成实验。我用印尼语模板生成成对对话。客户问句和坐席开场保持一致，只有状态说明不同。一通明确办结，另一通还在处理或已被拒绝。小模型依次预测业务主题、坐席动作和最终状态，三项全对才算通过。</p>
-<p data-i18n="en">For a separate synthetic experiment, I generated pairs from Indonesian templates. The customer’s question and the agent’s opening stayed fixed. One reply confirmed completion, the other reported a pending or rejected case. The small model predicted topic, action and final status in sequence. All three had to match.</p>
-
-<p data-i18n="zh">常规 800 条，七组全对。另 150 条包含否定、旧状态或更正，最差的一组也答对了 99.20%。这才有了开头那个改动。我给后 150 条统一加上「谢谢」，再跑一遍。<strong>这是看到原始成绩后追加的探索性复测，独立测试输入仍为 950 条。</strong></p>
-<p data-i18n="en">All seven methods got all 800 routine examples right. On 150 more cases involving negation, old states or corrections, even the lowest mean was 99.20%. That prompted the perturbation in the opening example. I appended the same closing to those 150 replies. <strong>This was an exploratory retest after seeing the initial scores. There were still 950 distinct test inputs.</strong></p>
+<p data-i18n="zh">这条挺典型。坐席说原来显示拒绝，后来已经更正办结。去掉「谢谢」，上面三组都能答对。加回去，其中两组又选了「拒绝」。那两个新词都没进训练词表，词袋里还保留着原来的状态词，句末的位置却让给了「谢谢」。</p>
+<p data-i18n="en">In this example the agent corrects an earlier rejection and confirms completion. Remove the closing and all three variants get it right. Put it back and two revert to “rejected.” Both new words were outside the training vocabulary. The original status words were still in the bag of words, but the model had lost their position at the end.</p>
 
 <table class="study">
   <caption><span data-i18n="zh">加结束语的 150 条合成对话 · 五个随机种子的均值</span><span data-i18n="en">150 synthetic replies with the closing · five-seed means</span></caption>
@@ -151,51 +179,51 @@ minutes: 6
   </tbody>
 </table>
 
-<p class="study-note" data-i18n="zh">漏报以 75 条已办结工单为分母，误报以另外 75 条为分母。两列只看最终状态。</p>
-<p class="study-note" data-i18n="en">Misses use the 75 completed cases as the denominator, false completions the other 75. Both columns score only the final status.</p>
+<p class="study-note" data-i18n="zh">漏报率的分母是 75 条已办结的工单，误报率的分母是另外 75 条，两列只看最终状态。加结束语是看过原始分数后临时做的复测，独立测试对话一共还是 950 条。</p>
+<p class="study-note" data-i18n="en">Misses are measured on the 75 completed cases and false completions on the other 75. Both columns score only status. I added the closing after seeing the original scores, reusing the same cases. The test set still had 950 distinct conversations.</p>
 
-<p data-i18n="zh"><strong>把整段 NPO 换成 Masked NPO，能保住多少正确判断？</strong>固定 OPD 和负向权重，只改惩罚范围，三项全对率从 61.20% 升至 73.47%。五次训练分别净多答对 24、14、19、27、8 条。逐条配对，一共 107 次由错变对，15 次由对变错。净增加的 92 次里，91 次来自已办结工单。</p>
-<p data-i18n="en"><strong>How much did the mask recover?</strong> Holding OPD and the negative weight fixed, changing only the penalty scope raised exact match from 61.20% to 73.47%. The five runs gained 24, 14, 19, 27 and 8 correct predictions. There were 107 fixes and 15 regressions across runs. Completed cases accounted for 91 of the 92 net gains.</p>
+<p data-i18n="zh">把 OPD 和负向权重都固定，只把整段 NPO 换成 Masked NPO，五次分别多答对 24、14、19、27、8 条。把五次预测摊开，107 次由错变对，15 次由对变错。<strong>净多答对的 92 次里，有 91 次是把已经办结的单子认回来了。</strong></p>
+<p data-i18n="en">The two rows I cared about were full NPO and Masked NPO. Same OPD, same negative weight. Switching the mask gained 24, 14, 19, 27 and 8 correct predictions across five runs. I counted 107 fixes and 15 regressions. <strong>Of the 92 net gains, 91 came from recognizing cases that really were complete.</strong></p>
 
-<p data-i18n="zh"><strong>该选 Masked NPO 上线吗？</strong>我还没有足够证据。它比整段 NPO 少漏报，却把误报从 0.53% 推高到 1.60%。直接 SFT 的全对率仍高出 2.13 个百分点，纯 OPD 均值最高。这张表只衡量小模型的三个分类结果。上面的 8B 业务实验评估长文本摘要，两张表回答的是不同问题。</p>
-<p data-i18n="en"><strong>Would I ship Masked NPO on this evidence?</strong> I would hold off. It missed fewer completions than full NPO, but false completions rose from 0.53% to 1.60%. Direct SFT still led it by 2.13 points, and OPD alone had the highest mean. This table scores three class IDs from a small model. The 8B business runs measured long-form summaries. Each comparison answers a different question.</p>
+<p data-i18n="zh">再往上看两行，这个结果就没那么好看了。Masked NPO 从 61.20% 拉回到 73.47%，仍然比直接 SFT 低 2.13 个点。这个小实验里，分最高的是只做 OPD。</p>
+<p data-i18n="en">A few rows higher up the table, the picture is less flattering. The mask brought exact match back from 61.20% to 73.47%. That still left it 2.13 points behind direct SFT. Plain OPD had the best mean in this little experiment.</p>
 
 <details>
-  <summary><span data-i18n="zh">实验设置与适用范围</span><span data-i18n="en">Experimental setup and limitations</span></summary>
+  <summary><span data-i18n="zh">合成实验的训练设置</span><span data-i18n="en">Training setup for the synthetic runs</span></summary>
 
-<p data-i18n="zh">用 600 条对话训练共同起点，另取 1,200 条训练各组。随机种子为 11、23、37、53、71。每组 150 步，规则教师对末字段的分布按真值 40%、学生上一动作 60% 混合。负向权重为 0.1，参考约束权重为 0.01。五次训练复用同一批题，所以这里有 750 次预测、150 条对话。</p>
-<p data-i18n="en">I trained a shared starting point on 600 dialogues and each variant on another 1,200. Seeds were 11, 23, 37, 53 and 71. Each run used 150 steps. For the last field, the rule teacher mixed 40% ground-truth distribution with 60% conditioned on the previous student action. The negative weight was 0.1 and the reference weight 0.01. Five runs reused the same 150 dialogues, producing 750 predictions.</p>
+<p data-i18n="zh">每对对话的客户问句和坐席开场相同，只换状态说明。先用 600 条对话训练共同起点，再用 1,200 条分别训练各组。种子取 11、23、37、53、71，每组 150 步。五次训练反复测同一批 150 条，一共 750 次预测。</p>
+<p data-i18n="en">Each pair shared a customer question and an agent opening. Only the status statement changed. I used 600 dialogues for the common starting point and 1,200 for each variant. Seeds were 11, 23, 37, 53 and 71, with 150 steps per run. Five runs on the same 150 dialogues gave 750 predictions.</p>
 
-<p data-i18n="zh">小模型只输出三个类别编号。实验用已知标签生成理想掩码，不能检验真实评审漏标、长摘要遗漏或 JSON 合法率。把规则教师的前缀权重降到零，OPD + DPO 仍落后于纯 OPD，因此不能把差距全归因于错误前缀。</p>
-<p data-i18n="en">The model emits three class IDs. Gold labels give an ideal mask, so this setup cannot measure judge errors, omissions in long summaries or JSON validity. Even with zero prefix weight in the teacher, OPD + DPO trailed OPD alone. The prefix effect cannot explain the entire gap.</p>
+<p data-i18n="zh">规则教师给最后一个字段的分布，40% 看真值，60% 看学生上一步选的动作。把后者调成零，OPD + DPO 还是比纯 OPD 低。前面说的错误前缀解释不了全部差距。负向权重取 0.1，Reference KL 权重取 0.01。</p>
+<p data-i18n="en">For the final field the rule teacher mixed 40% ground truth with 60% based on the student’s preceding action. When I took the prefix contribution down to zero, OPD + DPO still trailed plain OPD. The prefix alone couldn’t explain the gap. I used a negative weight of 0.1 and a reference KL weight of 0.01.</p>
+
+<p data-i18n="zh">这里直接拿正确标签生成掩码，省掉了 Judge。三个编号也测不出长摘要漏写和 JSON 格式错误。所以我没拿这组数去估 8B 的业务通过率。</p>
+<p data-i18n="en">I built the mask from known labels, so there was no judge to miss an error. Three class IDs also tell me nothing about missing details in a long summary or malformed JSON. I wouldn’t use this setup to estimate an 8B pass rate.</p>
 
 </details>
 
-<h2 id="projection"><span data-i18n="zh">掩码选对了词，为什么还会误伤？</span><span data-i18n="en">Why correct answers can still regress</span></h2>
+<div id="projection">
+<p data-i18n="zh">最后两行是我多试的两步。先加 Reference KL，改对一次，改错一次，打平。又试了单向梯度投影。OPD 和 Reference KL 的梯度合起来当主梯度，碰到负向梯度跟它冲突，就把负向梯度里反着来的分量去掉。</p>
+<p data-i18n="en">I tried two more changes in the last two rows. Reference KL fixed one prediction and broke one. A wash. Then I tried one-sided gradient projection. I took the combined OPD and reference KL gradient as the primary direction. Whenever the negative gradient opposed it, I removed just the opposing component.</p>
+</div>
 
-<p data-i18n="zh">两通电话共用一组模型参数。第一通只提交了申请，第二通已经核实到账。在第一通里压低「已到账」的概率，第二通的概率也可能跟着降。为此我在起点答对的样本上加了 Reference KL，约束模型偏离原有分布的程度。结果有一次改善、一次退步，均值持平。</p>
-<p data-i18n="en">Two calls share one set of parameters. One confirms submission, the other confirms receipt. Lowering the probability of “credited” on the first can lower it on the second. I added a reference KL penalty on examples the starting model got right. It fixed one prediction and broke one, leaving the mean unchanged.</p>
+<p data-i18n="zh">750 步里有 540 步两个梯度的点积为负。投影一加，误报办结从 1.60% 降到 0.27%，漏报却从 44.00% 涨到 49.07%。折腾一圈，三项全对率还掉到了 71.33%。</p>
+<p data-i18n="en">The gradients conflicted in 540 of 750 steps. Projection cut false completions from 1.60% to 0.27%. It also pushed missed completions from 44.00% to 49.07%. I ended up at 71.33% exact match, down from where I’d started with the mask.</p>
 
-<p data-i18n="zh">接着我把 OPD 与 Reference KL 的合成梯度记为主梯度。只要负向梯度和它的点积为负，就从负向梯度里扣掉与主梯度相反的分量，主梯度保持原样。这个单向投影只处理当前批次的一阶冲突。</p>
-<p data-i18n="en">I then treated the combined gradient of OPD and reference KL as the primary gradient. Whenever the negative gradient had a negative dot product with it, I removed the opposing component from the negative gradient and left the primary one intact. This one-sided projection addresses first-order conflict in the current batch.</p>
+<h2 id="acceptance"><span data-i18n="zh">再换一句坐席原话</span><span data-i18n="en">One more call for the acceptance set</span></h2>
 
-<p data-i18n="zh">750 个训练步里有 540 步出现冲突。投影后误报办结率降到了 0.27%，漏报却升到了 49.07%，三项全对率掉到 71.33%。如果我只看梯度冲突消除了多少，就会错过这笔代价。</p>
-<p data-i18n="en">Gradients conflicted in 540 of 750 training steps. Projection reduced false completions to 0.27% but raised missed completions to 49.07%. Exact match fell to 71.33%. Counting resolved gradient conflicts alone would have hidden that trade-off.</p>
-
-<h2 id="acceptance"><span data-i18n="zh">我会把哪两通电话放进验收集？</span><span data-i18n="en">The pair I would put in acceptance testing</span></h2>
-
-<p data-i18n="zh">我会让客户在两通电话里问同一句话，只换掉坐席最后一句确认。</p>
-<p data-i18n="en">I would keep the customer’s question identical and change only the agent’s final confirmation.</p>
+<p data-i18n="zh">回到开头那笔退款。做验收的话，我会把客户的问题原样留着，给它配两种坐席答复。</p>
+<p data-i18n="en">Back to that refund. For acceptance testing I’d keep the customer’s question exactly as it was and give it two different replies.</p>
 
 <blockquote>
-  <p><span data-i18n="zh"><strong>甲</strong>　退款申请已经提交，预计三个工作日到账。</span><span data-i18n="en"><strong>A</strong>　The request is in. Expect the credit within three working days.</span></p>
-  <p><span data-i18n="zh"><strong>乙</strong>　已核实，退款已经到账。</span><span data-i18n="en"><strong>B</strong>　I checked. The refund has been credited.</span></p>
+  <p><span lang="id">Dana <strong>diperkirakan masuk</strong> ke rekening dalam tiga hari kerja.</span><br><span data-i18n="zh">预计三个工作日到账。</span><span data-i18n="en">The credit is expected within three working days.</span></p>
+  <p><span lang="id">Sudah saya cek, dananya <strong>sudah masuk</strong> ke rekening.</span><br><span data-i18n="zh">我查过了，钱已经到账了。</span><span data-i18n="en">I checked. The money is already in the account.</span></p>
 </blockquote>
 
-<p data-i18n="zh">甲要留下预计时限，乙要明确写出已经到账。两通都对，这一对才算通过。这样，模型既不能把承诺当结果，也不能靠永远回避「已到账」拿高分。</p>
-<p data-i18n="en">The first note must retain the expected time frame. The second must explicitly confirm receipt. I would count the pair only if both pass. That catches premature claims of success and models that play it safe by never recording a completion.</p>
+<p data-i18n="zh">第一条，备注里得给下一位坐席留着「三个工作日」。第二条，钱确实到了，工单里就该大大方方写「已经到账」。</p>
+<p data-i18n="en">On the first ticket I want the next agent to see “three working days.” On the second, the bank has confirmed receipt. I want the note to say so.</p>
 
-<p data-i18n="zh">做客户验收时，我会把「原来错、现在对」和「原来对、现在错」两份清单一起带给业务团队，逐条判断下一位坐席会因此多做、漏做哪件事。</p>
-<p data-i18n="en">At acceptance review I would bring the operations team two lists, fixes and regressions. For each change, I want to know what the next agent would now do twice or fail to do at all.</p>
+<p data-i18n="zh">只测第一条，很容易把一个再也不敢写「已到账」的模型验收过去。所以我会把两条放在一起验，得都答对才算过。</p>
+<p data-i18n="en">The first test on its own would let me ship a model that had simply stopped saying “credited.” That’s why I’d score these as a pair. It has to get both right.</p>
 
 <p class="study-note"><span data-i18n="zh">延伸阅读　</span><span data-i18n="en">Further reading　</span><a href="https://thinkingmachines.ai/blog/on-policy-distillation/">On-Policy Distillation</a> · <a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2404.05868">NPO</a> · <a href="https://arxiv.org/abs/2001.06782">PCGrad</a></p>
